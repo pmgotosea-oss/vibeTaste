@@ -1,0 +1,17 @@
+// node tools/standalone.cjs ../moth.html
+const fs=require("node:fs");
+const path=require("node:path");
+const dest=path.resolve(process.argv[2]||"../moth.html");
+process.chdir(path.join(__dirname,".."));
+const read=name=>fs.readFileSync(name,"utf8");
+const uri=(name,type)=>"data:image/"+type+";base64,"+fs.readFileSync(name).toString("base64");
+require("./pack.cjs");
+const script=["films.js","resources.js","app.js"].map(read).join("\n").replace(/<\/script/gi,"<\\/script");
+const html=read("index.html")
+  .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>"<style>"+read(f)+"</style>")
+  .replaceAll("assets/mark.svg",uri("assets/mark.svg","svg+xml"))
+  .replaceAll("assets/grain.svg",uri("assets/grain.svg","svg+xml"))
+  .replaceAll("assets/moth.webp",uri("assets/moth.webp","webp"))
+  .replace(/<script src="[^"]+" defer><\/script>/g,"")
+  .replace("</body>",()=>"<script>"+script+"</script></body>");
+fs.writeFileSync(dest,"<!doctype html>\n<!--\n"+read("LICENSE")+"\n"+read("ASSETS.md")+"\n-->\n"+html.replace("<!doctype html>",""));

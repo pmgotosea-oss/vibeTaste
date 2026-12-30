@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 52" fill="#17191c">
+<path id="half" d="M40 14C34 15 33 9 28 7L5 1Q0 1 1 7L5 20Q7 24 13 25L23 27 13 30Q9 34 12 39L19 48Q24 52 30 45L38 31 40 32Z"/>
+<use href="#half" transform="translate(80) scale(-1 1)"/>
+<path d="M40 17Q37 6 28 3M40 17Q43 6 52 3" fill="none" stroke="#17191c" stroke-width="2.5"/>
+<ellipse cx="40" cy="27" ry="19" rx="4"/>
+<g fill="#f7eddc"><path id="spot" d="m10 10 18 9-5 1-12-5Zm11 26 11-7-9 10Z"/><use href="#spot" transform="translate(80) scale(-1 1)"/></g></svg>

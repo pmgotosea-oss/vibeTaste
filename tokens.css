@@ -1,0 +1,16 @@
+:root{
+  --paper:#f8efdf;
+  --ink:#181a20;
+  --red:#e6381f;
+  --red-text:#b62c1b;
+  --muted:#60584f;
+  --focus:#154a9b;
+  --type:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --number:"Bahnschrift","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+  --hair:1.35px solid var(--ink);
+  --heavy:3px solid var(--ink);
+  --row:clamp(72px,6.7vw,106px);
+  --sketch:240ms;
+  --stamp:140ms;
+}
