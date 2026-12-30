@@ -19,13 +19,24 @@
 <script src="theatre/puppets.js" defer></script>
 <script src="theatre/theatre.js" defer></script>
 <script src="library/library.js" defer></script>
+<script src="studio/works.js" defer></script>
+<script src="studio/catalog.js" defer></script>
 <script src="app.js" defer></script>
+<style>
+  html.catalog body{background:#f8f8f5}
+  html.catalog body:after,html.catalog #library,html:not(.catalog) #catalogRoot{display:none}
+</style>
+<template id="studioCSS">
+  <link rel="stylesheet" href="studio/catalog.css">
+  <link rel="stylesheet" href="studio/works.css">
+</template>
 </head>
 <body>
+<div id="catalogRoot"></div>
 <div id="library">
   <div class="outside" id="mast" role="banner">
-    <a href="#gallery/A01/F02" class="wordmark" aria-label="vibeTaste 首页"><img src="assets/vt.svg" alt="" width="50" height="50">vibeTaste</a>
-    <div class="byline">吴同学的审美库</div>
+    <a href="#all" class="wordmark" aria-label="返回全部风格"><img src="assets/vt.svg" alt="" width="50" height="50">vibeTaste</a>
+    <div class="byline">← 全部风格</div>
     <div class="links">
       <button id="compare" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h8v16H2zm12 0h8v16h-8z"/></svg>作品对照</button>
       <button id="guide" aria-haspopup="dialog">使用指南<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></button>

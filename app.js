@@ -115,9 +115,13 @@ $("shows").onclick=e=>{
 };
 $("save").onclick=()=>toggle(current.id);
 window.addEventListener("hashchange",()=>{
-  const r=route();
   for(const dialog of document.querySelectorAll("dialog[open]"))dialog.close();
+  if(catalog.route())return;
+  const r=route();
   select(r.film||current,r.view,r.home);
+  library.sync();
+  window.scrollTo(0,0);
+  requestAnimationFrame(adjust);
 });
 window.addEventListener("resize",adjust);
 document.fonts.ready.then(adjust);
@@ -237,7 +241,7 @@ $("notes").onclick=()=>{
     <textarea aria-label="给 AI 的指令" readonly></textarea>
     <div class="downloads"><button id="copy" class="solid">复制指令</button>
       <a download="DESIGN.md">下载 DESIGN.md</a><a download="tokens.css">下载配色与样式</a></div>
-    <small id="copy-state" role="status">${view} · 0.4.0　/　试用版，跨项目复用待验证。</small>`);
+    <small id="copy-state" role="status">${view} · 0.5.0　/　试用版，跨项目复用待验证。</small>`);
   if(view==="A03"){
     const auto=matchMedia("(prefers-reduced-motion:reduce)").matches;
     $("artToggle").textContent=auto?"已按系统设置关闭换景动效":document.body.classList.contains("quiet")?"恢复换景动效":"关闭换景动效";
@@ -275,5 +279,7 @@ $("panel").addEventListener("close",()=>{
   $("inside").onclick=null;
 });
 const library=initLibrary();
+const catalog=initCatalog();
 applyMode();
 render();
+catalog.route();
