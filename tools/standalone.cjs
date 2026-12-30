@@ -2,6 +2,7 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const dest=path.resolve(process.argv[2]||"../moth.html");
+fs.mkdirSync(path.dirname(dest),{recursive:true});
 process.chdir(path.join(__dirname,".."));
 const read=name=>fs.readFileSync(name,"utf8");
 const uri=(name,type)=>"data:image/"+type+";base64,"+fs.readFileSync(name).toString("base64");
