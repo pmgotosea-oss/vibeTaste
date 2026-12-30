@@ -1,0 +1,18 @@
+.deck{
+  color-scheme:dark;
+  --paper:#181918;
+  --ink:#f4ead7;
+  --silver:#e8e4d9;
+  --muted:#b7b3aa;
+  --red:#ff8528;
+  --red-text:var(--red);
+  --focus:#8ccfff;
+  --hair:1px solid #ffffff38;
+  --heavy:1px solid #ffffff50;
+  --type:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  --meter:"Bahnschrift","DIN Alternate","Arial",sans-serif;
+  --wind:280ms cubic-bezier(.24,.8,.25,1);
+  --metal:conic-gradient(from 26deg,#5e5d59,#d3cfc4 8%,#85837f 17%,#f5f1e7 22%,#76736d 30%,#454440 37%,#cdc9bf 47%,#696762 53%,#e1ded5 62%,#84817d 70%,#e7e3d8 77%,#666560 86%,#cecac1 94%,#5e5d59);
+}

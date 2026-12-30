@@ -8,31 +8,49 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="deck/tokens.css">
+<link rel="stylesheet" href="deck/style.css">
 <script src="films.js" defer></script>
 <script src="resources.js" defer></script>
+<script src="deck/deck.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <div class="sheet">
   <header>
-    <div class="brand"><img src="assets/mark.svg" width="46" height="31" alt=""><span>MOTH FILM CLUB</span></div>
+    <div class="brand"><img src="assets/mark.svg" width="46" height="31" alt=""><strong class="machine">飞蛾放映社</strong><span>MOTH FILM CLUB</span></div>
     <nav aria-label="放映社">
       <button id="list" aria-haspopup="dialog"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2h14v18l-7-5-7 5Z"/></svg>我的片单 <span id="count">0</span></button>
       <button id="notes" aria-haspopup="dialog">设计手记 <span aria-hidden="true">↗</span></button>
+      <button id="switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7H21L16 2M22 17H3L8 22"/></svg><span>放映台</span></button>
     </nav>
   </header>
   <main>
     <section class="cover" aria-labelledby="title">
       <h1 id="title">飞蛾<span>放映社</span></h1>
-      <div class="poster"><img id="art" src="assets/moth.webp" width="1484" height="1060" fetchpriority="high" alt="一只朱红色飞蛾掠过满月，翅膀里亮着夜行巴士的车窗"></div>
+      <div class="poster"><img id="art" data-src="assets/moth.webp" width="1484" height="1060" alt="一只朱红色飞蛾掠过满月，翅膀里亮着夜行巴士的车窗"></div>
       <div class="caption"><span>独立动画放映周</span><span>ANIMATION WEEK</span><span>VOL. 01</span></div>
     </section>
     <section class="programme" aria-label="放映时间表">
       <div class="dates">
         <div id="days" role="group" aria-label="放映日期"></div>
+        <div class="machine readout"><h1 id="clock"></h1></div>
+        <button class="machine" id="all" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>全部场次</button>
         <span class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22C10 20 4 14 4 9A8 8 0 0 1 20 9C20 14 14 20 12 22Z"/><circle cx="12" cy="9" r="2.7"/></svg>微光厅</span>
       </div>
       <div id="shows" role="group" aria-label="选择影片查看详情"></div>
+      <div class="machine" id="gate" role="group" aria-label="横滑胶片或点击两侧画面切换场次">
+        <div id="strip"></div><i aria-hidden="true"></i>
+      </div>
+      <div class="machine" id="selector">
+        <button id="prev" aria-label="上一场"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20"/></svg></button>
+        <div class="dial">
+          <div id="scale" role="group" aria-label="当日开场时间"></div>
+          <div id="knob" role="slider" tabindex="0" aria-label="选择场次" aria-describedby="hint" aria-valuemin="1"><i></i></div>
+        </div>
+        <button id="next" aria-label="下一场"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L17 12L9 20"/></svg></button>
+        <p id="hint"></p>
+      </div>
       <section id="detail" aria-label="影片详情">
         <div id="synopsis" aria-live="polite" aria-atomic="true"></div>
         <div class="actions">
@@ -42,7 +60,7 @@
       </section>
     </section>
   </main>
-  <footer><span class="cross" aria-hidden="true"></span><span>放映场刊 &nbsp; / &nbsp; 第 01 期</span><span class="rule"></span><span>09.18 — 09.19</span><span class="cross" aria-hidden="true"></span></footer>
+  <footer><span class="cross" aria-hidden="true"></span><span id="issue">放映场刊 &nbsp; / &nbsp; 第 01 期</span><span class="rule"></span><span>09.18 — 09.19</span><span class="cross" aria-hidden="true"></span></footer>
 </div>
 <dialog id="panel" aria-labelledby="panel-title">
   <div class="panel-header"><h2 id="panel-title"></h2><button id="close" aria-label="关闭">×</button></div>
