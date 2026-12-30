@@ -5,10 +5,13 @@ const get = id => films.find(f => f.id === id);
 const byTime = (a,b) => (a.date+a.time).localeCompare(b.date+b.time);
 const key = "moth-film-club/vol01/list";
 function route(){
-  const hash=(location.hash.slice(1)||document.body.dataset.start||"").split("/");
-  return {view:["A02","A03"].includes(hash[0])?hash[0]:"A01",film:get(hash.at(-1))};
+  const hash=(location.hash.slice(1)||document.body.dataset.start||"gallery").split("/");
+  const home=hash[0]==="gallery";
+  if(home)hash.shift();
+  return {home,view:["A02","A03"].includes(hash[0])?hash[0]:"A01",film:get(hash.at(-1))};
 }
 let view=route().view;
+let browsing=route().home;
 const deck=initDeck();
 const theatre=initTheatre();
 let current = route().film || get("F02") || films[0];
@@ -78,18 +81,22 @@ function adjust(){
     if(name.offsetHeight>parseFloat(getComputedStyle(name).fontSize)*2.35)btn.classList.add("long");
   }
 }
-function select(f,mode=view){
+function select(f,mode=view,home=browsing){
   if(!f) return;
   clearTimeout(messageTimer);
   $("notice").textContent="";
   const changeDay=f.date!==current.date;
-  const switching=mode!==view;
+  const switching=mode!==view||home!==browsing;
   if(switching&&view==="A03")theatre.stop();
+  browsing=home;
   view=mode;
   current=f;
   if(switching)applyMode();
   if(changeDay||switching) render(); else update();
-  try{history.replaceState(null,"","#"+(view==="A01"?"":view+"/")+encodeURIComponent(f.id))}catch{}
+  try{history.replaceState(null,"",locationFor(view,home))}catch{}
+}
+function locationFor(id,home){
+  return "#"+(home?"gallery/"+id+"/":id==="A01"?"":id+"/")+encodeURIComponent(current.id);
 }
 $("days").onclick=e=>{
   const b=e.target.closest("[data-day]");
@@ -107,7 +114,11 @@ $("shows").onclick=e=>{
   }
 };
 $("save").onclick=()=>toggle(current.id);
-window.addEventListener("hashchange",()=>{const r=route();if($("panel").open)$("panel").close();select(r.film||current,r.view)});
+window.addEventListener("hashchange",()=>{
+  const r=route();
+  for(const dialog of document.querySelectorAll("dialog[open]"))dialog.close();
+  select(r.film||current,r.view,r.home);
+});
 window.addEventListener("resize",adjust);
 document.fonts.ready.then(adjust);
 function plain(on){
@@ -123,7 +134,8 @@ atlas.onload=()=>{
 function applyMode(){
   document.body.classList.toggle("deck",view==="A02");
   document.body.classList.toggle("theatre",view==="A03");
-  document.querySelector('meta[name="theme-color"]').content={A01:"#f8efdf",A02:"#181918",A03:"#061e20"}[view];
+  document.querySelector('meta[name="theme-color"]').content=browsing?"#f8f8f5":{A01:"#f8efdf",A02:"#181918",A03:"#061e20"}[view];
+  library.sync();
   $("issue").textContent=view==="A01"?"放映场刊　/　第 01 期":"独立动画放映周　/　VOL. 01";
   if(view==="A03")theatre.enter();
   if(view==="A01"&&!$("art").src)$("art").src=$("art").dataset.src;
@@ -225,7 +237,7 @@ $("notes").onclick=()=>{
     <textarea aria-label="给 AI 的指令" readonly></textarea>
     <div class="downloads"><button id="copy" class="solid">复制指令</button>
       <a download="DESIGN.md">下载 DESIGN.md</a><a download="tokens.css">下载配色与样式</a></div>
-    <small id="copy-state" role="status">${view} · 0.3.0　/　试用版，跨项目复用待验证。</small>`);
+    <small id="copy-state" role="status">${view} · 0.4.0　/　试用版，跨项目复用待验证。</small>`);
   if(view==="A03"){
     const auto=matchMedia("(prefers-reduced-motion:reduce)").matches;
     $("artToggle").textContent=auto?"已按系统设置关闭换景动效":document.body.classList.contains("quiet")?"恢复换景动效":"关闭换景动效";
@@ -262,5 +274,6 @@ $("panel").addEventListener("close",()=>{
   for(const a of $("inside").querySelectorAll("a[download]"))URL.revokeObjectURL(a.href);
   $("inside").onclick=null;
 });
+const library=initLibrary();
 applyMode();
 render();

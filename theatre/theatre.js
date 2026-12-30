@@ -23,7 +23,7 @@ function initTheatre(){
     else select(get(b.dataset.scene));
   };
   document.addEventListener("keydown",e=>{
-    if(view!=="A03"||$("panel").open||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(view!=="A03"||document.querySelector("dialog[open]")||e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
     e.preventDefault();
     move(e.key==="ArrowLeft"?-1:1);

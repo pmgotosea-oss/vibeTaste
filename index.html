@@ -4,22 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8efdf">
-<title>飞蛾放映社 · 独立动画放映周</title>
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<title>vibeTaste · 吴同学的审美库</title>
+<link rel="icon" href="assets/vt.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="deck/tokens.css">
 <link rel="stylesheet" href="deck/style.css">
 <link rel="stylesheet" href="theatre/tokens.css">
 <link rel="stylesheet" href="theatre/style.css">
+<link rel="stylesheet" href="library/style.css">
 <script src="films.js" defer></script>
 <script src="resources.js" defer></script>
 <script src="deck/deck.js" defer></script>
 <script src="theatre/puppets.js" defer></script>
 <script src="theatre/theatre.js" defer></script>
+<script src="library/library.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
+<div id="library">
+  <div class="outside" id="mast" role="banner">
+    <a href="#gallery/A01/F02" class="wordmark" aria-label="vibeTaste 首页"><img src="assets/vt.svg" alt="" width="50" height="50">vibeTaste</a>
+    <div class="byline">吴同学的审美库</div>
+    <div class="links">
+      <button id="compare" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h8v16H2zm12 0h8v16h-8z"/></svg>作品对照</button>
+      <button id="guide" aria-haspopup="dialog">使用指南<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></button>
+    </div>
+  </div>
+  <div id="spread">
+  <div id="exhibit">
 <div class="sheet">
   <header>
     <div class="brand"><img src="assets/mark.svg" width="46" height="31" alt=""><strong class="machine">飞蛾放映社</strong><span>MOTH FILM CLUB</span></div>
@@ -29,6 +42,7 @@
       <button id="list" aria-haspopup="dialog"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2h14v18l-7-5-7 5Z"/></svg>我的片单 <span id="count">0</span></button>
       <button id="notes" aria-haspopup="dialog">设计手记 <span aria-hidden="true">↗</span></button>
       <button id="switch" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7H21L16 2M22 17H3L8 22"/></svg><span>换一种</span></button>
+      <button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V3H10M14 3H21V10M21 14V21H14M10 21H3V14"/></svg><span>展开体验</span></button>
     </nav>
   </header>
   <main>
@@ -80,6 +94,36 @@
   </main>
   <footer><span class="cross" aria-hidden="true"></span><span id="issue">放映场刊 &nbsp; / &nbsp; 第 01 期</span><span class="rule"></span><span>09.18 — 09.19</span><span class="cross" aria-hidden="true"></span></footer>
 </div>
+  </div>
+  <div id="margin" class="outside">
+    <div id="folio">
+      <div class="issue"><b>VOL. 01</b><span></span>飞蛾放映社</div>
+      <div class="step"><button id="earlier" aria-label="上一套"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M12 4l-8 8 8 8"/></svg></button><button id="later" aria-label="下一套"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M12 4l8 8-8 8"/></svg></button></div>
+    </div>
+    <div aria-live="polite" aria-atomic="true"><h2 id="editionName"></h2><p id="lead"></p></div>
+    <div id="extras">
+      <div id="chips" role="group" aria-label="点击复制色值"></div>
+      <button id="analysis" aria-haspopup="dialog">设计拆解 <span>↗</span></button>
+    </div>
+    <div id="takeaway">
+      <div class="usecase" role="group" aria-label="选择提示词">
+        <button aria-pressed="true">新建页面</button><button aria-pressed="false">改已有项目</button>
+        <button id="inspect" aria-expanded="false" aria-controls="promptText">预览</button>
+      </div>
+      <textarea id="promptText" aria-label="提示词正文" readonly hidden></textarea>
+      <button id="copyPrompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>复制提示词</span></button>
+      <a id="bundle" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V16M6 10l6 6 6-6M3 16v5h18v-5"/></svg>下载设计包 <small>ZIP</small></a>
+      <p class="footnote">含设计规范、CSS 变量与提示词，插画需自备。</p>
+    </div>
+  </div>
+  </div>
+  <div id="contents" class="outside" role="group" aria-label="本期目录"></div>
+  <div class="outside" id="dock"><button id="change">换一种</button><button id="how" aria-haspopup="dialog">怎么做 ↗</button></div>
+</div>
+<dialog class="outside" id="reader" aria-labelledby="readerTitle">
+  <div class="readerTop"><h2 id="readerTitle"></h2><button id="dismiss" aria-label="关闭">×</button></div>
+  <div id="pages"></div>
+</dialog>
 <dialog id="panel" aria-labelledby="panel-title">
   <div class="panel-header"><h2 id="panel-title"></h2><button id="close" aria-label="关闭">×</button></div>
   <div id="inside"></div>
