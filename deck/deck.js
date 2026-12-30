@@ -124,20 +124,6 @@ function initDeck(){
     const f=get(e.target.closest("[data-frame]")?.dataset.frame);
     if(f===current)$("more").click();else if(f)select(f);
   };
-  $("all").onclick=()=>{
-    panel("all","全部场次",[...films].sort(byTime).map(f=>`
-      <div class="line"><button data-jump="${esc(f.id)}" aria-current="${f===current}">
-      <small>${esc(f.date)} / ${esc(f.time)}${f===current?"　当前":""}</small>${esc(f.name)}</button>
-      <span>${esc(f.reason||(saved.has(f.id)?"已加入":"↗"))}</span></div>`).join(""));
-    $("inside").onclick=e=>{
-      if(panelMode!=="all")return;
-      const b=e.target.closest("[data-jump]");
-      if(!b)return;
-      $("panel").close();
-      select(get(b.dataset.jump));
-      $("scale").querySelector('[aria-pressed="true"]').focus();
-    };
-  };
   return {load,update:updateDeck};
 }
 

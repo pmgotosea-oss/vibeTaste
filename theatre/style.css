@@ -1,0 +1,145 @@
+/* Use screenshots of the same screening to compare interaction designs. */
+#panel[data-mode=modes]{width:min(1160px,94vw);container-type:inline-size}
+[data-mode=modes] #inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+[data-mode=modes] #inside p{grid-column:1/-1;margin:0}
+[data-view]{display:grid;grid-template-columns:1fr auto;gap:6px;text-align:left;padding-bottom:16px;border-bottom:var(--hair)}
+[data-view] img{width:100%;height:auto;grid-column:1/-1;margin-bottom:12px}
+[data-view] small{color:var(--muted);font:600 14px var(--mono)}
+[data-view] strong{font-size:clamp(18px,2.35cqw,26px);grid-column:1}
+[data-view] b{grid-row:2/4;grid-column:2;align-self:center;font-size:1.4em}
+[data-view][aria-pressed=true]{color:var(--red-text);border-bottom:3px solid currentColor;padding-bottom:14px}
+@media(hover:hover){[data-view]:hover{color:var(--red-text)}}
+@container (max-width:700px){
+  [data-mode=modes] #inside{grid-template-columns:1fr;gap:15px}
+  [data-view]{grid-template-columns:38% 1fr auto;align-items:center;column-gap:4cqw}
+  [data-view] img{grid-column:1;grid-row:1/3;margin:0}
+  [data-view] small{grid-column:2;align-self:end;font-size:clamp(11px,4cqw,14px)}
+  [data-view] strong{grid-column:2;align-self:start;font-size:clamp(15px,5.65cqw,22px)}
+  [data-view] b{grid-column:3;grid-row:1/3;font-size:1.05em}
+}
+body:not(.theatre) .theatrical,.theatre .cover,.theatre #shows,.theatre .dates,.theatre .brand span,.theatre footer{display:none}
+.theatre{background:radial-gradient(ellipse at 50% 32%,#153c3f,var(--paper) 62%,#031416);min-height:100svh}
+.theatre:after,.theatre dialog:after{mix-blend-mode:overlay;opacity:.22}
+.theatre .sheet{width:100%;max-width:none;padding:0;overflow:clip;min-height:100svh}
+.theatre header{position:relative;z-index:2;width:min(92%,1500px);margin:auto;height:clamp(78px,10svh,108px);justify-content:start;border:0;padding:0}
+.theatre .brand img{width:40px;filter:invert(93%) sepia(46%) saturate(470%) hue-rotate(320deg)}
+#repertoire{font:600 16px var(--type);margin-left:21px}
+.theatre .masthead{position:absolute;left:50%;transform:translateX(-50%);font:800 clamp(34px,3.1vw,54px)/1.3 var(--serif);letter-spacing:.15em;margin:0;padding-left:.15em;text-shadow:0 2px 6px #010f10;-webkit-text-stroke:.015em}
+.theatre nav{margin-left:auto;gap:clamp(16px,2.1vw,36px)}
+.theatre nav button{font-size:16px;font-weight:500}
+.theatre #count{background:none;border:1px solid #ffd39890;color:var(--moon);font:600 13px/1.4 var(--mono);min-width:1.56em}
+.theatre main{display:block;margin:0}
+.theatre .programme{margin:0;padding:0 0 22px}
+#stage{position:relative;height:clamp(410px,min(61svh,62vw),790px);isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none}
+#set{position:absolute;inset:0;margin:auto;aspect-ratio:1.5;height:100%;pointer-events:none;mask-image:linear-gradient(black 0%,black 85%,transparent 100%)}
+#forest,#light,#scenery,#wings{position:absolute;inset:0}
+#forest{background-size:100% 100%;mask-image:radial-gradient(ellipse 51% 56%,black 72%,transparent 100%)}
+#light{background:radial-gradient(circle at 49.55% 42.2%,#ffe4ae,#ffbf70 24%,transparent 24.3%)}
+.lit #light{background:radial-gradient(circle at 49.55% 42.2%,#ffe6b14d,transparent 32%)}
+#puppet{position:absolute;left:34.55%;top:27%;width:30%;aspect-ratio:1.5;color:var(--shadow);transform-origin:50% -100%;display:grid;place-items:center}
+#puppet span{font:800 clamp(21px,3vw,42px)/1.3 var(--serif);text-align:center;text-wrap:balance}
+#set svg,#scenes svg{display:block;fill:currentColor;stroke:none;width:100%;height:100%}
+#puppet svg{overflow:visible;filter:drop-shadow(0 5px 4px #50240d57)}
+#scenery{color:#06191c;filter:drop-shadow(1px 4px 4px #03171873)}
+#wings{color:var(--paper);filter:drop-shadow(0 -2px 4px #05161a6e)}
+#stage button{position:absolute;top:46%;transform:translateY(-50%);display:flex;align-items:center;flex-direction:column;gap:16px;width:clamp(106px,15vw,230px);font:600 clamp(18px,1.6vw,26px)/1.45 var(--serif);letter-spacing:.1em;text-wrap:balance;color:var(--moon)}
+#backScene{left:6%}
+#nextScene{right:6%}
+#stage button svg{width:60px;height:60px;padding:15px 13px;border:1px solid #ffd39885;border-radius:50%;background:#061e2040}
+#stage button span{text-shadow:0 2px 6px #001113;position:absolute;top:125%;max-width:100%;color:var(--ink)}
+.theatre #detail{position:relative;margin:-.8em auto 0;text-align:center;padding:0;width:92%;max-width:800px}
+.theatre #synopsis h2{font:900 clamp(38px,3.8vw,64px)/1.22 var(--serif);letter-spacing:.14em;margin:0 0 .23em;padding-left:.14em;text-wrap:balance;-webkit-text-stroke:.015em}
+.bill{display:flex;gap:1em;align-items:center;justify-content:center;font-size:clamp(15px,1.18vw,19px);color:var(--moon)}
+.bill time{font:600 1.18em var(--mono);letter-spacing:.07em}
+.bill span{border-left:var(--hair);padding-left:1em;line-height:1.1}
+.theatre .actions{margin-top:clamp(16px,2.2svh,26px);justify-content:center;gap:26px}
+.theatre #save,.theatre .solid{min-height:52px;flex:none;background:var(--moon);color:var(--paper);mask:var(--ticket);font:800 19px var(--serif);letter-spacing:.05em;padding:.7em 1.7em}
+.theatre #save:disabled,.theatre .solid:disabled{background:#19393a;color:var(--muted);border:var(--hair)}
+.theatre #more{padding:0;font:600 17px var(--type);flex:none;white-space:nowrap}
+.theatre #save:disabled{min-width:min(51vw,218px)}
+.theatre #scenes{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,26px);margin-top:clamp(14px,2.3svh,26px)}
+#scenes:before,#scenes:after{content:"";width:min(12vw,170px);height:1px;background:linear-gradient(90deg,transparent,#ffd3987d)}
+#scenes:after{transform:scaleX(-1)}
+#scenes button{position:relative;display:grid;place-items:center;width:54px;height:54px}
+#scenes button span{border-radius:50%;width:100%;height:100%;display:grid;place-items:center;padding:5px;color:var(--moon);border:var(--hair)}
+#scenes [aria-pressed=true] span{background:var(--moon);color:var(--paper);outline:1px solid var(--moon);outline-offset:3px}
+#scenes .collected:after{content:"✓";background:var(--paper);position:absolute;bottom:-3px;right:0;border:1px solid var(--moon);border-radius:50%;width:17px;line-height:17px;color:var(--moon);font-size:12px}
+.theatre dialog{background:#09282a;border:var(--hair)}
+.theatre .panel-header h2{font-family:var(--serif);letter-spacing:.05em}
+.theatre dialog[data-mode=film]{margin:auto auto 0;width:min(670px,96vw);padding-bottom:max(28px,env(safe-area-inset-bottom));border-top:3px double var(--moon)}
+.theatre:not(.quiet) dialog[open][data-mode=film]{animation:lift var(--lift)}
+@keyframes lift{from{transform:translateY(60%);opacity:.4}}
+.theatre dialog[data-mode=list] .line{background:var(--ink);color:var(--paper);mask:var(--ticket);padding:12px 20px;gap:12px;margin-bottom:12px}
+.theatre dialog[data-mode=list] [data-remove]{color:var(--paper);min-width:50px;padding-left:12px;border-left:1px dashed}
+.theatre dialog[data-mode=list] button:first-child{text-wrap:balance}
+.theatre dialog[data-mode=list] button:focus-visible{outline-color:var(--paper)}
+.theatre .line [data-jump]{flex:1;color:var(--ink);text-align:left}
+.theatre .line [aria-current=true]{color:var(--moon)}
+.theatre .line span{font-size:14px;color:var(--muted)}
+@media(hover:hover){
+  .theatre #save:enabled:hover,.theatre .solid:enabled:hover{background:var(--ink)}
+  #stage button:hover svg,#scenes button:hover span{background:var(--moon);color:var(--paper)}
+  #repertoire:hover{color:var(--moon)}
+  .theatre dialog[data-mode=list] button:hover{color:#855229}
+}
+@media(max-width:1080px){
+  .theatre .masthead{font-size:34px}
+  .theatre nav button,#repertoire{font-size:14px}
+  .theatre #notes span,.theatre #list svg{display:none}
+  .theatre nav{gap:12px}
+  #backScene{left:1.5%}
+  #nextScene{right:1.5%}
+}
+@media(max-width:850px){
+  .theatre header{height:auto;flex-wrap:wrap;padding-top:5px}
+  .theatre .masthead{position:relative;left:auto;transform:none;width:100%;order:4;text-align:center;margin:.34em auto .12em;font-size:clamp(32px,8.7vw,46px)}
+  .theatre #switch{padding:0;border:0}
+  .theatre .brand img{width:28px}
+  #repertoire{margin-left:10px}
+  #stage{height:min(99vw,51svh);min-height:290px}
+  #set{left:50%;right:auto;translate:-50% 0;width:auto}
+  #stage button{top:48%;width:54px}
+  #stage button svg{width:46px;height:46px;padding:10px;background:#061e20e6}
+  #stage button span{display:none}
+  #scenes:before,#scenes:after{display:none}
+  #scenes button{width:clamp(44px,12.25vw,54px);height:clamp(44px,12.25vw,54px)}
+  .theatre #scenes{gap:clamp(6px,2.7vw,20px);margin-top:30px}
+  .theatre #synopsis h2{font-size:clamp(30px,9vw,40px)}
+  .theatre #detail{margin-top:clamp(4px,1.7svh,18px)}
+  .theatre #save{font-size:17px;padding:.7em 1.1em;min-height:48px}
+  .theatre #more{font-size:15px}
+  .theatre .actions{gap:18px;margin-top:24px}
+  .bill{gap:.7em;font-size:14px}
+  .bill span{padding-left:.7em}
+}
+@media(max-width:410px){
+  .theatre nav{gap:10px}
+  .theatre #switch svg{display:none}
+  #repertoire{margin-left:6px}
+  .theatre #scenes{gap:7px}
+}
+@media(max-width:359px){
+  .theatre .brand{display:none}
+  .theatre #repertoire{margin-left:0}
+  .theatre .actions{gap:10px}
+  .theatre #save{font-size:16px;padding-inline:12px}
+  .bill{font-size:13px}
+  .theatre nav{gap:8px}
+  .theatre #count{font-size:11px}
+  .theatre #scenes{gap:5px}
+}
+@media(max-height:800px) and (min-width:851px){
+  #stage{height:clamp(360px,57svh,454px)}
+  .theatre #synopsis h2{font-size:42px}
+  .theatre .actions{margin-top:14px}
+  .theatre #scenes{margin-top:16px}
+}
+@media(max-width:850px) and (min-height:780px){
+  .theatre header{padding-top:12px}
+  .theatre .masthead{margin-top:.55em}
+  .theatre #scenes{margin-top:36px}
+}
+@media(max-width:850px) and (max-height:710px){
+  .theatre #scenes{margin-top:16px}
+  .theatre .actions{margin-top:15px}
+}

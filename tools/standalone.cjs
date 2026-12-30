@@ -6,9 +6,11 @@ process.chdir(path.join(__dirname,".."));
 const read=name=>fs.readFileSync(name,"utf8");
 const uri=(name,type)=>"data:image/"+type+";base64,"+fs.readFileSync(name).toString("base64");
 require("./pack.cjs");
-const script=["films.js","resources.js","deck/deck.js","app.js"].map(read).join("\n").replaceAll("assets/stills.webp",uri("assets/stills.webp","webp")).replace(/<\/script/gi,"<\\/script");
+const script=["films.js","resources.js","deck/deck.js","theatre/puppets.js","theatre/theatre.js","app.js"]
+  .map(read).join("\n").replace(/assets\/(?:moon|stills|A0[123])\.webp/g,name=>uri(name,"webp"))
+  .replace(/<\/script/gi,"<\\/script");
 const html=read("index.html")
-  .replace('<body>',process.argv[3]==="A02"?'<body data-start="A02">':'<body>')
+  .replace('<body>',["A02","A03"].includes(process.argv[3])?`<body data-start="${process.argv[3]}">`:'<body>')
   .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>"<style>"+read(f)+"</style>")
   .replaceAll("assets/mark.svg",uri("assets/mark.svg","svg+xml"))
   .replaceAll("assets/grain.svg",uri("assets/grain.svg","svg+xml"))

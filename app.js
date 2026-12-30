@@ -6,10 +6,11 @@ const byTime = (a,b) => (a.date+a.time).localeCompare(b.date+b.time);
 const key = "moth-film-club/vol01/list";
 function route(){
   const hash=(location.hash.slice(1)||document.body.dataset.start||"").split("/");
-  return {deck:hash[0]==="A02",film:get(hash.at(-1))};
+  return {view:["A02","A03"].includes(hash[0])?hash[0]:"A01",film:get(hash.at(-1))};
 }
-let mechanical=route().deck;
+let view=route().view;
 const deck=initDeck();
+const theatre=initTheatre();
 let current = route().film || get("F02") || films[0];
 let saved = new Set(), temporary = false, panelMode = "", messageTimer;
 const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -37,7 +38,7 @@ function toggle(id){
   return msg;
 }
 function action(f){
-  if(f.reason) return esc(f.reason)+" · 暂不可加入";
+  if(f.reason) return esc(f.reason)+(view==="A03"?"":" · 暂不可加入");
   return saved.has(f.id)?tick+"已加入 · 移除":plus+"加入我的片单";
 }
 function render(){
@@ -46,7 +47,7 @@ function render(){
     `<button class="show" data-film="${esc(f.id)}" aria-controls="detail">
       <time>${esc(f.time)}</time><span class="name">${esc(f.name)}${circle}</span>
       <span class="state"></span>${arrow}</button>`).join("");
-  if(mechanical)deck.load();
+  if(view==="A02")deck.load();
   update();
 }
 function update(){
@@ -59,30 +60,36 @@ function update(){
     status.textContent = f.reason || (saved.has(f.id)?"已加入":"");
   }
   const f=current;
-  $("synopsis").innerHTML = `<div class="kicker">${esc(f.id)} &nbsp;/&nbsp; ${esc(f.minutes)} 分钟 ${mechanical?"<span>微光厅</span>"+(saved.has(f.id)?"<b>✓ 已加入</b>":""):""}</div><h2>${esc(f.name)}</h2><p>${esc(f.intro)}</p>`;
+  if(view==="A03"){
+    $("synopsis").innerHTML=`<h2>${esc(f.name)}</h2><div class="bill"><time>${esc(f.date)}　${esc(f.time)}</time><span>微光厅</span><span>${esc(f.minutes)} 分钟</span></div>`;
+    theatre.update();
+  }else{
+    $("synopsis").innerHTML = `<div class="kicker">${esc(f.id)} &nbsp;/&nbsp; ${esc(f.minutes)} 分钟 ${view==="A02"?"<span>微光厅</span>"+(saved.has(f.id)?"<b>✓ 已加入</b>":""):""}</div><h2>${esc(f.name)}</h2><p>${esc(f.intro)}</p>`;
+  }
   $("save").disabled=!!f.reason;
   $("save").innerHTML=action(f);
-  if(mechanical)deck.update();else adjust();
+  if(view==="A02")deck.update();else adjust();
 }
 function adjust(){
-  if(mechanical)return;
+  if(view!=="A01")return;
   for(const btn of $("shows").children){
     const name=btn.querySelector(".name");
     btn.classList.remove("long");
     if(name.offsetHeight>parseFloat(getComputedStyle(name).fontSize)*2.35)btn.classList.add("long");
   }
 }
-function select(f,mode=mechanical){
+function select(f,mode=view){
   if(!f) return;
   clearTimeout(messageTimer);
   $("notice").textContent="";
   const changeDay=f.date!==current.date;
-  const switching=mode!==mechanical;
-  mechanical=mode;
+  const switching=mode!==view;
+  if(switching&&view==="A03")theatre.stop();
+  view=mode;
   current=f;
   if(switching)applyMode();
   if(changeDay||switching) render(); else update();
-  try{history.replaceState(null,"","#"+(mechanical?"A02/":"")+encodeURIComponent(f.id))}catch{}
+  try{history.replaceState(null,"","#"+(view==="A01"?"":view+"/")+encodeURIComponent(f.id))}catch{}
 }
 $("days").onclick=e=>{
   const b=e.target.closest("[data-day]");
@@ -100,7 +107,7 @@ $("shows").onclick=e=>{
   }
 };
 $("save").onclick=()=>toggle(current.id);
-window.addEventListener("hashchange",()=>{const r=route();if($("panel").open)$("panel").close();select(r.film||current,r.deck)});
+window.addEventListener("hashchange",()=>{const r=route();if($("panel").open)$("panel").close();select(r.film||current,r.view)});
 window.addEventListener("resize",adjust);
 document.fonts.ready.then(adjust);
 function plain(on){
@@ -114,19 +121,37 @@ atlas.onload=()=>{
   document.body.classList.add("has-stills");
 };
 function applyMode(){
-  document.body.classList.toggle("deck",mechanical);
-  document.querySelector('meta[name="theme-color"]').content=mechanical?"#181918":"#f8efdf";
-  $("switch").querySelector("span").textContent=mechanical?"场刊":"放映台";
-  $("switch").setAttribute("aria-label",mechanical?"切换到 A01 套印场刊":"切换到 A02 机械放映台");
-  $("issue").textContent=mechanical?"独立动画放映周　/　VOL. 01":"放映场刊　/　第 01 期";
-  if(!mechanical&&!$("art").src)$("art").src=$("art").dataset.src;
-  if(mechanical&&!atlas.src){
+  document.body.classList.toggle("deck",view==="A02");
+  document.body.classList.toggle("theatre",view==="A03");
+  document.querySelector('meta[name="theme-color"]').content={A01:"#f8efdf",A02:"#181918",A03:"#061e20"}[view];
+  $("issue").textContent=view==="A01"?"放映场刊　/　第 01 期":"独立动画放映周　/　VOL. 01";
+  if(view==="A03")theatre.enter();
+  if(view==="A01"&&!$("art").src)$("art").src=$("art").dataset.src;
+  if(view==="A02"&&!atlas.src){
     atlas.src="assets/stills.webp";
   }
 }
-$("switch").onclick=()=>select(current,!mechanical);
+const editions={
+  A01:["套印场刊","按片单选","把一份可以圈画的纸质场刊搬到屏幕上。时间沿一条竖线排列，红圈标出正在看的影片，印章留给已经加入的场次。","适合影展、读书会和活动日程。主画面需要单独准备插画。"],
+  A02:["机械放映台","按时间选","横滑胶片或转动旋钮，每一格对应一场。橙标指向当前画面，刻度旁的勾表示已加入。旋钮聚焦后按方向键也能换场。","适合少量有明确时刻的活动。剧照需自行准备，下载包只含规则与变量。"],
+  A03:["纸影剧场","按画面选","月亮是灯，六枚小影子是选片键。点箭头或横滑舞台，近处枝叶比远山移得更快。票根用来收藏，勾表示已加入。","适合有代表性图像的小型展映和故事集。设计包只含规则与变量，需自备纸景与剪影。"]
+};
+const previews={A01:"assets/A01.webp",A02:"assets/A02.webp",A03:"assets/A03.webp"};
+$("switch").onclick=()=>{
+  panel("modes","换一种选片方式",Object.entries(editions).map(([id,[title,by]])=>
+    `<button data-view="${id}" aria-pressed="${view===id}"><img alt="" width="576" height="360" src="${previews[id]}"><small>${id}　${by}</small><strong>${title}</strong><b>${view===id?"✓":"↗"}</b></button>`).join("")+
+    `<p class="muted">保留当前场次《${esc(current.name)}》和我的片单。</p>`);
+  $("inside").onclick=e=>{
+    if(panelMode!=="modes")return;
+    const b=e.target.closest("[data-view]");
+    if(!b)return;
+    $("panel").close();
+    select(current,b.dataset.view);
+  };
+};
 function panel(mode,title,markup){
   panelMode=mode;
+  $("panel").dataset.mode=mode;
   $("panel-title").textContent=title;
   $("inside").innerHTML=markup;
   if(!$("panel").open)$("panel").showModal();
@@ -140,7 +165,7 @@ $("panel").addEventListener("click",e=>{
 });
 $("more").onclick=()=>{
   const f=current;
-  panel("film",f.name,`${mechanical?'<div class="still"><span>'+esc(f.name)+'</span>'+thumbnail(f)+'</div>':""}<div class="kicker">${esc(f.date)}　${esc(f.time)}　微光厅</div>
+  panel("film",f.name,`${view==="A02"?'<div class="still"><span>'+esc(f.name)+'</span>'+thumbnail(f)+'</div>':""}<div class="kicker">${esc(f.date)}　${esc(f.time)}　微光厅</div>
     <p>独立动画短片　/　${esc(f.minutes)} 分钟</p><p>${esc(f.intro)}</p>
     <button class="solid" id="inSave" ${f.reason?"disabled":""}>${action(f)}</button>
     <p id="film-status" role="status" class="muted">虚构放映活动，片单仅保存在本机。</p>`);
@@ -152,7 +177,7 @@ $("more").onclick=()=>{
 function list(){
   const items = films.filter(f=>saved.has(f.id)).sort(byTime);
   panel("list","我的片单",items.length?items.map(f=>
-    `<div class="line">${mechanical?'<div class="still">'+thumbnail(f)+'</div>':""}<button data-open="${esc(f.id)}"><small>${esc(f.date)} / ${esc(f.time)}</small>${esc(f.name)} ↗</button>
+    `<div class="line">${view==="A02"?'<div class="still">'+thumbnail(f)+'</div>':""}<button data-open="${esc(f.id)}"><small>${esc(f.date)} / ${esc(f.time)}</small>${esc(f.name)} ↗</button>
     <button data-remove="${esc(f.id)}" aria-label="移除${esc(f.name)}">移除</button></div>`).join("")+
     '<p class="muted">选择片名返回场次。'+(temporary?"无法持久保存，仅本次有效。":"片单保存在当前浏览器。")+'</p>':
     '<p>还没有收藏的场次。挑一部喜欢的短片吧。</p><button class="solid" id="return">去选片 ↗</button>');
@@ -166,24 +191,47 @@ function list(){
     }else{
       $("panel").close();
       if(b.dataset.open)select(get(b.dataset.open));
-      const row=$(mechanical?"scale":"shows").querySelector('[aria-pressed="true"]');
+      if(view==="A03"){theatre.focusScene();$("stage").scrollIntoView({block:"center"});return}
+      const row=$(view==="A02"?"scale":"shows").querySelector('[aria-pressed="true"]');
       row.focus({preventScroll:true});row.scrollIntoView({block:"center"});
     }
   };
 }
 $("list").onclick=list;
+$("repertoire").onclick=$("all").onclick=()=>{
+  panel("all","全部场次",[...films].sort(byTime).map(f=>`
+    <div class="line"><button data-jump="${esc(f.id)}" aria-current="${f===current}">
+    <small>${esc(f.date)} / ${esc(f.time)}${f===current?"　当前":""}</small>${esc(f.name)}</button>
+    <span>${esc(f.reason||(saved.has(f.id)?"已加入":"↗"))}</span></div>`).join(""));
+  $("inside").onclick=e=>{
+    if(panelMode!=="all")return;
+    const b=e.target.closest("[data-jump]");
+    if(!b)return;
+    $("panel").close();
+    select(get(b.dataset.jump));
+    if(view==="A03"){theatre.focusScene();return}
+    $("scale").querySelector('[aria-pressed="true"]').focus();
+  };
+};
+
 $("notes").onclick=()=>{
-  const pack=mechanical?resources.deck:resources;
-  panel("notes",mechanical?"A02　机械放映台":"A01　套印场刊",`<div class="kicker">VIBE CODING　/　吴同学</div>
-    <p>${mechanical?"横滑胶片或转动旋钮，每一格对应一场。橙标指向当前画面，刻度旁的勾表示已加入。旋钮聚焦后按方向键也能换场。":"把一份可以圈画的纸质场刊搬到屏幕上。时间沿一条竖线排列，红圈标出正在看的影片，印章留给已经加入的场次。"}</p>
+  const pack={A01:resources,A02:resources.deck,A03:resources.theatre}[view];
+  const [title,,idea,usage]=editions[view];
+  panel("notes",view+"　"+title,`<div class="kicker">VIBE CODING　/　吴同学</div>
+    <p>${idea}</p>
     <button class="inline" id="artToggle"></button>
-    <p class="muted">${mechanical?"适合少量有明确时刻的活动。剧照需自行准备，下载包只含规则与变量。":"适合影展、读书会和活动日程。主画面需要单独准备插画。下面的指令可以配合设计规范使用。"}</p>
+    <p class="muted">${usage}</p>
     <div class="tabs" role="group" aria-label="选择指令"><button aria-pressed="true">新建页面</button><button aria-pressed="false">改已有项目</button></div>
     <textarea aria-label="给 AI 的指令" readonly></textarea>
     <div class="downloads"><button id="copy" class="solid">复制指令</button>
       <a download="DESIGN.md">下载 DESIGN.md</a><a download="tokens.css">下载配色与样式</a></div>
-    <small id="copy-state" role="status">${mechanical?"A02":"A01"} · 0.2.0　/　试用版，跨项目复用待验证。</small>`);
-  if(mechanical){
+    <small id="copy-state" role="status">${view} · 0.3.0　/　试用版，跨项目复用待验证。</small>`);
+  if(view==="A03"){
+    const auto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+    $("artToggle").textContent=auto?"已按系统设置关闭换景动效":document.body.classList.contains("quiet")?"恢复换景动效":"关闭换景动效";
+    $("artToggle").disabled=auto;
+    $("artToggle").onclick=()=>{document.body.classList.toggle("quiet");theatre.stop();$("panel").close()};
+  }else if(view==="A02"){
     $("artToggle").textContent=document.body.classList.contains("flat")?"恢复金属质感":"去掉金属质感";
     $("artToggle").onclick=()=>{document.body.classList.toggle("flat");$("panel").close()};
   }else{

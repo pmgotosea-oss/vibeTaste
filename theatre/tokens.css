@@ -1,0 +1,18 @@
+.theatre{
+  color-scheme:dark;
+  --paper:#061e20;
+  --ink:#fff0d4;
+  --moon:#ffd398;
+  --muted:#b8c7bb;
+  --shadow:#261e18;
+  --red:var(--moon);
+  --red-text:var(--moon);
+  --focus:#9df5f1;
+  --hair:1px solid #ffd39855;
+  --heavy:1px solid #ffd3989e;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  --type:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+  --lift:360ms cubic-bezier(.16,.76,.24,1);
+  --ticket:radial-gradient(circle at left center,transparent 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent 6px,#000 6.5px) right/51% 100% no-repeat;
+}

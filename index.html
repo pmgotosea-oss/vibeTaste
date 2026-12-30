@@ -10,19 +10,25 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="deck/tokens.css">
 <link rel="stylesheet" href="deck/style.css">
+<link rel="stylesheet" href="theatre/tokens.css">
+<link rel="stylesheet" href="theatre/style.css">
 <script src="films.js" defer></script>
 <script src="resources.js" defer></script>
 <script src="deck/deck.js" defer></script>
+<script src="theatre/puppets.js" defer></script>
+<script src="theatre/theatre.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <div class="sheet">
   <header>
     <div class="brand"><img src="assets/mark.svg" width="46" height="31" alt=""><strong class="machine">飞蛾放映社</strong><span>MOTH FILM CLUB</span></div>
+    <button id="repertoire" class="theatrical" aria-haspopup="dialog">全部场次</button>
+    <h1 class="theatrical masthead">飞蛾放映社</h1>
     <nav aria-label="放映社">
       <button id="list" aria-haspopup="dialog"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2h14v18l-7-5-7 5Z"/></svg>我的片单 <span id="count">0</span></button>
       <button id="notes" aria-haspopup="dialog">设计手记 <span aria-hidden="true">↗</span></button>
-      <button id="switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7H21L16 2M22 17H3L8 22"/></svg><span>放映台</span></button>
+      <button id="switch" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7H21L16 2M22 17H3L8 22"/></svg><span>换一种</span></button>
     </nav>
   </header>
   <main>
@@ -51,6 +57,17 @@
         <button id="next" aria-label="下一场"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L17 12L9 20"/></svg></button>
         <p id="hint"></p>
       </div>
+      <div class="theatrical" id="stage" role="group" aria-label="纸影舞台，横滑或用左右方向键换片">
+        <div id="set">
+          <div id="forest"></div>
+          <div id="light"></div>
+          <div id="puppet" role="img"></div>
+          <div id="scenery" aria-hidden="true"></div>
+          <div id="wings" aria-hidden="true"></div>
+        </div>
+        <button id="backScene"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m20 4-12 12 12 12"/></svg><span></span></button>
+        <button id="nextScene"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m12 4 12 12-12 12"/></svg><span></span></button>
+      </div>
       <section id="detail" aria-label="影片详情">
         <div id="synopsis" aria-live="polite" aria-atomic="true"></div>
         <div class="actions">
@@ -58,6 +75,7 @@
           <button id="more">影片详情 <span aria-hidden="true">↗</span></button>
         </div>
       </section>
+      <div class="theatrical" id="scenes" role="group" aria-label="按画面选片"></div>
     </section>
   </main>
   <footer><span class="cross" aria-hidden="true"></span><span id="issue">放映场刊 &nbsp; / &nbsp; 第 01 期</span><span class="rule"></span><span>09.18 — 09.19</span><span class="cross" aria-hidden="true"></span></footer>
