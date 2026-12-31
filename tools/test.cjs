@@ -25,7 +25,7 @@ const widths=process.argv.slice(4).map(Number);
   const fit=async label=>{
     const violations=await page.evaluate(()=>{
       const root=document.querySelector("#catalogRoot").shadowRoot;
-      const els=root.querySelectorAll("header,header button,main,.series,.selects,article,.caption,.path,.stage,.piece,.piece button,aside,aside h1,.colors,.piece p,.piece .choices,.under");
+      const els=root.querySelectorAll("header,header button,main,.groups,.groups button,.finder,.selects,article,.caption,.path,.stage,.piece,.piece button,aside,aside h1,.colors,.piece p,.piece .choices,.under");
       const bad=[...els].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+3).map(e=>[e.className||e.tagName,e.clientWidth,e.scrollWidth]);
       if(document.documentElement.scrollWidth>innerWidth+1)bad.push("page");
       return bad;
@@ -55,22 +55,44 @@ const widths=process.argv.slice(4).map(Number);
   await q("article img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
   await fit("home");
   await click("#guidebook");await page.keyboard.press("Escape");
-  for(const season of ["2","1"]){
-    await click('[data-season="'+season+'"]');await count(12);
-    const ids=await q("article .mark").evaluateAll(elements=>elements.map(e=>e.dataset.mark));
-    assert.ok(ids.every(id=>season==="2"?id[0]>="E":id[0]<="D"));
+  const ids=()=>q("article .mark").evaluateAll(elements=>elements.map(e=>e.dataset.mark));
+  const groups={personal:"B01 B02 B03",brand:"C01 C02 C03 D01 E03",events:"A01 A02 A03",
+    tools:"D01 D02 D03 E01 E02 F02 F03 G02 H01 H03",travel:"F01 F02 F03",
+    reading:"B03 C02 E02 G01 G02 G03",play:"A03 G03 H01 H02 H03"};
+  assert.equal(await q("[data-group]").count(),8);
+  assert.doesNotMatch(await text(".groups"),/第一季|第二季|剧集/);
+  const covered=new Set();
+  for(const [key,expected] of Object.entries(groups)){
+    await click("[data-group="+key+"]");
+    const found=await ids();found.forEach(id=>covered.add(id));
+    assert.deepEqual(found.sort(),expected.split(" "));
+    assert.equal(await q("[data-group="+key+"] small").textContent(),String(found.length));
+    await fit(key);
   }
-  for(const id of "ABCDEFGH"){
-    await q("#issueFilter").selectOption(id);await count(3);
-    assert.equal(await q('article .mark[data-mark^='+id+']').count(),3);
-  }
-  await click("#reset");
-  for(const [name,value] of [["mood","科技"],["use","工具"],["tone","深色"],["media","无图"]]){
+  assert.equal(covered.size,24);
+  await click("[data-group=tools]");
+  assert.equal((await ids())[0],"D02");
+  if(width<=750)await click("#moreFilters");
+  for(const [name,value] of [["mood","科技"],["tone","深色"],["media","无需配图"]]){
     await q("select[name="+name+"]").selectOption(value);
   }
-  await count(1);assert.equal(await text("article h2"),"未来数据界面");
-  await q("select[name=media]").selectOption("插画");await count(0);
+  await fit("filtered");assert.deepEqual(await ids(),["D02","G02"]);
+  await page.reload();
+  await q("article").first().waitFor();assert.deepEqual(await ids(),["D02","G02"]);
+  await click('article a[href="#work/D02"]');await click('a[aria-label="下一件"]');
+  await q(".piece.G02").waitFor();await click(".path a:first-child");await q("article").first().waitFor();
+  assert.deepEqual(await ids(),["D02","G02"]);
+  await q("select[name=media]").selectOption("摄影");await count(0);
   await click("#again");await count(24);
+  for(const [term,expected] of [["数据看板","D02"],["作品集","B01 B02 C02"],["个人主页 极简","B01"],["番茄钟","D03"],["地铁","F02"],["h03","H03"]]){
+    await q("#search").fill(term);
+    assert.deepEqual((await ids()).sort(),expected.split(" "));
+  }
+  await click("[data-group=brand]");await count(0);await click("#again");await count(1);
+  await click("#erase");await count(24);
+  await click("[data-group=events]");await click('article a[href*="A01"]');await click("#mast .wordmark");
+  await q("article").first().waitFor();await count(3);
+  await click("[data-group=all]");await count(24);
   await click('[data-mark="C02"]');await page.reload();await click("#saved");await count(1);
   await click("article a");await click(".path a:first-child");await q("article").first().waitFor();await count(1);
   await click(".mark");await count(0);await click("#again");
