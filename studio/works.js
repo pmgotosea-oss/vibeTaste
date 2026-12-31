@@ -120,7 +120,7 @@ function showWork(host,s){
       return ()=>clearInterval(timer);
     }
   };
-  const dispose=cases[s.id]();
+  const dispose=cases[s.id]?cases[s.id]():showSecondSeason(box,s);
   const img=q("img");
   if(img){
     const fallback=()=>{

@@ -5,6 +5,7 @@ const kit=require("./kit.cjs");
 module.exports=function addEditions(data,output){
   data.season=season;
   const license=fs.readFileSync("LICENSE","utf8");
+  data.license=license;
   for(const s of season.slice(3)){
     const [paper,ink,accent,secondary]=s.colors;
     const brief=`${s.name}，${s.font}。背景 ${paper}，正文 ${ink}，主强调 ${accent}，辅助 ${secondary}。${s.rule}`;
@@ -32,7 +33,7 @@ ${s.tryIt}${s.limit}
 
 在项目自己的 CSS 之后引入 tokens.css。将 data-taste="${s.id}" 放在目标区域上，别给整个站点套选择器。正文在普通屏幕用 16px，字号层级随容器宽度变化。示例使用 container-type: inline-size，1cqw 是容器宽度的百分之一。容器不超过 640px 时进入紧凑排版。
 
-${({
+${s.layout||({
  B01:"字样用 29cqw，字距 -0.018em。用 26cqw 的圆平衡文字，项目表放到下一行。移动端年份与项目分两层。不要给大标题添加描边阴影。",
  B02:"主标题 15cqw，行高 0.94，头像宽 34%。项目按钮边框 0.35cqw，选中时底色改紫、硬阴影缩短并加 aria-pressed。手机三键竖排。",
  B03:"纸纹行距 5cqw，日记标题 7.6cqw，正文落在横格上。桌面插画宽 48%，窄屏放到文字下方，翻页时更新日期和页码。",

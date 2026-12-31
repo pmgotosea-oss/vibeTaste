@@ -18,7 +18,7 @@ h1{font-size:clamp(41px,4.7vw,86px);line-height:1.25;letter-spacing:-.02em;-webk
 sup{align-self:flex-start;font:bold clamp(20px,1.7vw,32px)/1.65 Consolas,monospace;color:#cd3917}
 .selects{margin-left:auto;gap:22px;align-self:flex-end}
 select{appearance:none;padding:0 24px 0 0;font-weight:600;background:linear-gradient(45deg,transparent 44%,currentColor 45% 62%,transparent 63%) right 8px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 44%,currentColor 45% 62%,transparent 63%) right 3px center/7px 7px no-repeat;field-sizing:content}
-select:has(option:checked:not(:first-child)){color:#b93315}
+.selects select:has(option:checked:not(:first-child)),#issueFilter:has(option:checked:not(:first-child)){color:#b93315}
 .series{gap:clamp(16px,2.3vw,45px);margin:6px 0 24px;flex-wrap:wrap;row-gap:0;border-bottom:var(--line)}
 .series button{color:var(--sub);font-weight:600;border-bottom:3px solid transparent;padding:8px 0 13px}
 .series button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}

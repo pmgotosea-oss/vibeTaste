@@ -241,7 +241,7 @@ $("notes").onclick=()=>{
     <textarea aria-label="给 AI 的指令" readonly></textarea>
     <div class="downloads"><button id="copy" class="solid">复制指令</button>
       <a download="DESIGN.md">下载 DESIGN.md</a><a download="tokens.css">下载配色与样式</a></div>
-    <small id="copy-state" role="status">${view} · 0.5.0　/　试用版，跨项目复用待验证。</small>`);
+    <small id="copy-state" role="status">${view} · 0.6.0　/　试用版，跨项目复用待验证。</small>`);
   if(view==="A03"){
     const auto=matchMedia("(prefers-reduced-motion:reduce)").matches;
     $("artToggle").textContent=auto?"已按系统设置关闭换景动效":document.body.classList.contains("quiet")?"恢复换景动效":"关闭换景动效";

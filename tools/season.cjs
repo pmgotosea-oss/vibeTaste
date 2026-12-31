@@ -16,4 +16,4 @@ const items=[
 module.exports=items.map(([id,name,project,mood,use,media,tone,colors,font,rule,tryIt,limit])=>({
  id,name,project,mood,use,media,tone,colors:colors.split(" ").map(hex=>"#"+hex),font,rule,tryIt,limit,
  type:({B02:'"Arial Black",Arial,sans-serif',B03:'KaiTi,STKaiti,serif',C01:'Georgia,SimSun,serif',C02:'"Times New Roman",SimSun,serif',C03:'SimSun,STSong,serif',D02:'Consolas,monospace',D03:'"Arial Rounded MT Bold",Arial,sans-serif'})[id]||'Arial,"Microsoft YaHei",sans-serif'
-}));
+})).concat(require("./season-two.cjs"));
