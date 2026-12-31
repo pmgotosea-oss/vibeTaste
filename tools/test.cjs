@@ -51,14 +51,14 @@ const widths=process.argv.slice(4).map(Number);
   };
   await page.goto(url);
   await q("article").first().waitFor();
-  await count(24);
+  await count(48);
   await q("article img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
   await fit("home");
   await click("#guidebook");await page.keyboard.press("Escape");
   const ids=()=>q("article .mark").evaluateAll(elements=>elements.map(e=>e.dataset.mark));
-  const groups={personal:"B01 B02 B03",brand:"C01 C02 C03 D01 E03",events:"A01 A02 A03",
-    tools:"D01 D02 D03 E01 E02 F02 F03 G02 H01 H03",travel:"F01 F02 F03",
-    reading:"B03 C02 E02 G01 G02 G03",play:"A03 G03 H01 H02 H03"};
+  const groups={personal:"B01 B02 B03 J01 J02 J03",brand:"C01 C02 C03 D01 E03 I01 I02 I03 L01",events:"A01 A02 A03 K01 K02 K03 M02 P03",
+    tools:"D01 D02 D03 E01 E02 F02 F03 G02 H01 H03 I02 K02 L03 N01 N02 N03 P03",travel:"F01 F02 F03 L01 L02 L03",
+    reading:"B03 C02 E02 G01 G02 G03 M01 M02 M03 N02 P01 P02",play:"A03 G03 H01 H02 H03 I03 J03 M03 O01 O02 O03 P01"};
   assert.equal(await q("[data-group]").count(),8);
   assert.doesNotMatch(await text(".groups"),/第一季|第二季|剧集/);
   const covered=new Set();
@@ -69,30 +69,30 @@ const widths=process.argv.slice(4).map(Number);
     assert.equal(await q("[data-group="+key+"] small").textContent(),String(found.length));
     await fit(key);
   }
-  assert.equal(covered.size,24);
+  assert.equal(covered.size,48);
   await click("[data-group=tools]");
   assert.equal((await ids())[0],"D02");
   if(width<=750)await click("#moreFilters");
   for(const [name,value] of [["mood","科技"],["tone","深色"],["media","无需配图"]]){
     await q("select[name="+name+"]").selectOption(value);
   }
-  await fit("filtered");assert.deepEqual(await ids(),["D02","G02"]);
+  await fit("filtered");assert.deepEqual(await ids(),["D02","N02","G02"]);
   await page.reload();
-  await q("article").first().waitFor();assert.deepEqual(await ids(),["D02","G02"]);
+  await q("article").first().waitFor();assert.deepEqual(await ids(),["D02","N02","G02"]);
   await click('article a[href="#work/D02"]');await click('a[aria-label="下一件"]');
-  await q(".piece.G02").waitFor();await click(".path a:first-child");await q("article").first().waitFor();
-  assert.deepEqual(await ids(),["D02","G02"]);
+  await q(".piece.N02").waitFor();await click(".path a:first-child");await q("article").first().waitFor();
+  assert.deepEqual(await ids(),["D02","N02","G02"]);
   await q("select[name=media]").selectOption("摄影");await count(0);
-  await click("#again");await count(24);
-  for(const [term,expected] of [["数据看板","D02"],["作品集","B01 B02 C02"],["个人主页 极简","B01"],["番茄钟","D03"],["地铁","F02"],["h03","H03"]]){
+  await click("#again");await count(48);
+  for(const [term,expected] of [["数据看板","D02"],["作品集","B01 B02 C02 J01 J03"],["个人主页 极简","B01 J01 J03"],["花窗","O01"],["夜跑","K02"],["番茄钟","D03"],["地铁","F02"],["h03","H03"]]){
     await q("#search").fill(term);
     assert.deepEqual((await ids()).sort(),expected.split(" "));
   }
   await click("[data-group=brand]");await count(0);await click("#again");await count(1);
-  await click("#erase");await count(24);
+  await click("#erase");await count(48);
   await click("[data-group=events]");await click('article a[href*="A01"]');await click("#mast .wordmark");
-  await q("article").first().waitFor();await count(3);
-  await click("[data-group=all]");await count(24);
+  await q("article").first().waitFor();await count(8);
+  await click("[data-group=all]");await count(48);
   await click('[data-mark="C02"]');await page.reload();await click("#saved");await count(1);
   await click("article a");await click(".path a:first-child");await q("article").first().waitFor();await count(1);
   await click(".mark");await count(0);await click("#again");
@@ -110,9 +110,36 @@ const widths=process.argv.slice(4).map(Number);
       await click("#mast .wordmark");
     }else{
       await q(".piece."+id).waitFor();
-      if(await q(".piece img").count())await q(".piece img").evaluate(el=>el.decode());
+      await q(".piece img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
       await fit(id);
+      const last=()=>click(".collection .pick button:last-child");
+      const end=()=>q(".collection input").press("End");
+      const check=async pattern=>assert.match(await text(".collection output"),pattern);
       const actions={
+        I01:async()=>{await last();await check(/雪松/)},
+        I02:async()=>{await last();await check(/27/);await click(".collection .gel button:first-child");await check(/29/)},
+        I03:async()=>{await last();await check(/大王/)},
+        J01:async()=>{await last();await check(/灯塔/)},
+        J02:async()=>{await q(".collection .tty input").fill("work");await q(".collection .tty input").press("Enter");await check(/书隙/);await last();await check(/简介/)},
+        J03:async()=>{await last();await check(/移轴/)},
+        K01:async()=>{await click(".collection .heron .pick button:nth-child(2)");assert.ok(await q(".collection .heron .issue").isDisabled());await last();await click(".collection .heron .issue");await check(/票根.*北堤/);await click(".collection .heron .issue")},
+        K02:async()=>{await last();await end();await check(/90:00/)},
+        K03:async()=>{await last();await check(/主舞台/)},
+        L01:async()=>{await last();await click(".collection .riad .flex button:last-child");await check(/2940/)},
+        L02:async()=>{await last();await check(/580/)},
+        L03:async()=>{await check(/20:00/);await end();await click(".collection .mail .pick button:first-child");await check(/00:00/);assert.equal(await text(".mail .seal"),"次日")},
+        M01:async()=>{await last();await check(/尾鳍/)},
+        M02:async()=>{await click(".collection .scroll .pick button:first-child");await end();await check(/100%.*墨/)},
+        M03:async()=>{await q(".collection .bau input").last().press("End");await check(/100%/)},
+        N01:async()=>{await check(/42.67/);await q(".collection .bill input").fill("10.01");await click(".collection .bill button:first-of-type");await check(/5.01/);await q(".collection .bill input").fill("");await check(/正数/)},
+        N02:async()=>{await end();await check(/0.8%/)},
+        N03:async()=>{await click(".collection .dates button:last-child");await last();await check(/28.*15:00/)},
+        O01:async()=>{await last();await end();await check(/16.*蔷薇/);await exportSVG(/#ec5874/)},
+        O02:async()=>{await q(".collection .acid input[type=text]").fill("<画廊>");await check(/<画廊>/)},
+        O03:async()=>{await q(".collection .carve input").fill("日光");await check(/2 字/);await click(".collection .carve button:first-child")},
+        P01:async()=>{await last();await click(".collection .blocks .flex button:last-child");await check(/28/)},
+        P02:async()=>{await last();await click(".collection .astro .lines");await check(/织女/);assert.equal(await q(".collection .stars polyline").count(),0)},
+        P03:async()=>{await click(".collection .audience button[aria-label='1排2座']");await check(/180/);await click(".collection .audience button[aria-label='3排6座']");await check(/300/);await click(".collection .audience button[aria-label='1排2座']");await check(/120/)},
         B01:async()=>{await click(".piece button:last-child");assert.equal(await text(".sample strong"),"回声")},
         B02:async()=>{await click(".piece button:last-child");assert.match(await text(".piece p"),/颜色/)},
         B03:async()=>{await click(".piece button");assert.equal(await text(".piece time"),"04.13")},
@@ -145,7 +172,7 @@ const widths=process.argv.slice(4).map(Number);
         assert.ok(prompt.includes(name)&&prompt.includes("现有代码")===(t==="1"));
         await click("#copy");assert.equal(await page.evaluate(()=>window.payload),prompt);
       }
-      if(id==="H03"){
+      if(id==="P03"){
         await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error("denied")}});
         await click("#copy");
         assert.ok(await q("aside textarea").evaluate(el=>el.selectionStart===0&&el.selectionEnd===el.value.length));
@@ -153,10 +180,10 @@ const widths=process.argv.slice(4).map(Number);
       await getFile(id,".bundle");
       await click(".path a:first-child");
     }
-    await q("article").first().waitFor();await count(24);
+    await q("article").first().waitFor();await count(48);
   }
   await ctx.close();
-  console.log(width,"passed, 24 works");
+  console.log(width,"passed, 48 works");
  }
  assert.deepEqual(errors,[]);
  await browser.close();

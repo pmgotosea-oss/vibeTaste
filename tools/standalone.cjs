@@ -7,8 +7,8 @@ process.chdir(path.join(__dirname,".."));
 const read=name=>fs.readFileSync(name,"utf8");
 const uri=(name,type)=>"data:image/"+type+";base64,"+fs.readFileSync(name).toString("base64");
 require("./pack.cjs");
-const script=["films.js","resources.js","deck/deck.js","theatre/puppets.js","theatre/theatre.js","library/library.js","studio/season-two.js","studio/works.js","studio/discovery.js","studio/catalog.js","app.js"]
-  .map(read).join("\n").replace(/assets\/(?:moon|stills|clay|tea|mode|radio|fern|alpine|pasta|[A-H]0[123])\.webp/g,name=>uri(name,"webp"))
+const script=["films.js","resources.js","deck/deck.js","theatre/puppets.js","theatre/theatre.js","library/library.js","studio/season-two.js","studio/collection.js","studio/works.js","studio/discovery.js","studio/catalog.js","app.js"]
+  .map(read).join("\n").replace(/assets\/(?:atlas|moon|stills|clay|tea|mode|radio|fern|alpine|pasta|[A-P]0[123])\.webp/g,name=>uri(name,"webp"))
   .replaceAll("assets/vt.svg",uri("assets/vt.svg","svg+xml"))
   .replace(/<\/script/gi,"<\\/script");
 const html=read("index.html")

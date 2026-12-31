@@ -6,10 +6,10 @@ function initCatalog(){
   root.append(shell);
   const query=selector=>shell.querySelector(selector);
   const all=selector=>[...shell.querySelectorAll(selector)];
-  const covers={A01:"assets/A01.webp",A02:"assets/A02.webp",A03:"assets/A03.webp",B01:"assets/B01.webp",B02:"assets/B02.webp",B03:"assets/B03.webp",C01:"assets/C01.webp",C02:"assets/C02.webp",C03:"assets/C03.webp",D01:"assets/D01.webp",D02:"assets/D02.webp",D03:"assets/D03.webp",E01:"assets/E01.webp",E02:"assets/E02.webp",E03:"assets/E03.webp",F01:"assets/F01.webp",F02:"assets/F02.webp",F03:"assets/F03.webp",G01:"assets/G01.webp",G02:"assets/G02.webp",G03:"assets/G03.webp",H01:"assets/H01.webp",H02:"assets/H02.webp",H03:"assets/H03.webp"};
+  const covers={I01:"assets/I01.webp",I02:"assets/I02.webp",I03:"assets/I03.webp",J01:"assets/J01.webp",J02:"assets/J02.webp",J03:"assets/J03.webp",K01:"assets/K01.webp",K02:"assets/K02.webp",K03:"assets/K03.webp",L01:"assets/L01.webp",L02:"assets/L02.webp",L03:"assets/L03.webp",M01:"assets/M01.webp",M02:"assets/M02.webp",M03:"assets/M03.webp",N01:"assets/N01.webp",N02:"assets/N02.webp",N03:"assets/N03.webp",O01:"assets/O01.webp",O02:"assets/O02.webp",O03:"assets/O03.webp",P01:"assets/P01.webp",P02:"assets/P02.webp",P03:"assets/P03.webp",A01:"assets/A01.webp",A02:"assets/A02.webp",A03:"assets/A03.webp",B01:"assets/B01.webp",B02:"assets/B02.webp",B03:"assets/B03.webp",C01:"assets/C01.webp",C02:"assets/C02.webp",C03:"assets/C03.webp",D01:"assets/D01.webp",D02:"assets/D02.webp",D03:"assets/D03.webp",E01:"assets/E01.webp",E02:"assets/E02.webp",E03:"assets/E03.webp",F01:"assets/F01.webp",F02:"assets/F02.webp",F03:"assets/F03.webp",G01:"assets/G01.webp",G02:"assets/G02.webp",G03:"assets/G03.webp",H01:"assets/H01.webp",H02:"assets/H02.webp",H03:"assets/H03.webp"};
   const entries=resources.season;
   const find=id=>entries.find(a=>a.id===id);
-  const order="F01 E01 G03 E03 H02 G01 E02 G02 H01 F03 F02 H03 C02 B01 A03 D01 C01 B02 A01 D02 B03 C03 A02 D03".split(" ").map(find);
+  const order="K01 O02 I01 P01 J01 I02 L01 N02 M02 K02 O01 M01 N03 I03 L02 K03 J02 O03 P02 M03 L03 J03 P03 N01 F01 E01 G03 E03 H02 G01 E02 G02 H01 F03 F02 H03 C02 B01 A03 D01 C01 B02 A01 D02 B03 C03 A02 D03".split(" ").map(find);
   const discovery=createDiscovery(entries);
   const {labels,dimensions}=discovery;
   let state=discovery.fresh();
@@ -120,7 +120,7 @@ function initCatalog(){
     shell.innerHTML=nav+(sheet?detail(s):gallery())+stamp+`<div role="status"></div>
       <dialog aria-label="使用指南"><form method="dialog"><button aria-label="关闭">×</button></form>
       <h2>怎么用这 ${entries.length} 套风格</h2><p>先选你要做的页面，再按风格、素材或色调缩小范围。也可以直接搜「作品集」「番茄钟」或作品编号。多项用途可以收录同一件作品。点书签收藏到当前浏览器，换设备不会同步。</p>
-      <p>在「活动展览」里比较同一片单的三种选法。「创意互动」里可以设计海报或编辑织样。专注钟在离开作品时重置，AI 和潮位使用本地示例。</p>
+      <p>搜「选片」比较同一片单的三种选法。「创意互动」里可以设计海报或编辑织样。专注钟在离开作品时重置，AI 和潮位使用本地示例。</p>
       <p>选「新建页面」或「改已有项目」，再复制提示词。下载 ZIP 后把规范和变量放进自己的项目，告诉编程助手对应路径，并补上真实内容。</p>
       <p>示例均为虚构。代码与说明用 MIT 许可，演示图片另有使用范围，请在自己的项目里替换。</p></dialog>`;
     if(sheet){

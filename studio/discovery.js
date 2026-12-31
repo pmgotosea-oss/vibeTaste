@@ -38,7 +38,7 @@ function createDiscovery(entries){
   };
   const normalize=v=>v.normalize("NFKC").toLowerCase().replace(/[·\s-]/g,"");
   const index=new Map(entries.map(s=>{
-    const [uses,styles,extra]=facets[s.id];
+    const [uses,styles,extra]=s.tags||facets[s.id];
     const categories=uses.split(" ");
     const media=[s.media];
     if(["纯文字","无图"].includes(s.media))media.push("无需配图","无图");
@@ -49,9 +49,9 @@ function createDiscovery(entries){
   const belongs=(s,key)=>key==="all"||info(s).categories.includes(key);
   // Show the most direct examples first. Keep the curated gallery order for the rest.
   const leads={
-    personal:["B01","B02","B03"],brand:["D01","C01","E03"],events:["A01","A02","A03"],
-    tools:["D02","D03","F02","D01"],travel:["F01","F02","F03"],
-    reading:["C02","G01","B03"],play:["H01","H02","H03"]
+    personal:["J01","B02","J03","B01","J02"],brand:["I01","E03","I02","D01","C01"],events:["K01","P03","K02","A01","K03"],
+    tools:["D02","N01","N03","D03","F02","N02"],travel:["L01","F02","L02","F01","L03","F03"],
+    reading:["M01","C02","P02","G01","M03"],play:["O01","H02","P01","O02","H01","O03"]
   };
   function ranked(pool,key){
     if(key==="all")return pool;
@@ -62,7 +62,7 @@ function createDiscovery(entries){
   const category=s=>labels[info(s).categories[0]];
   function refine(order,{filters,term,legacy,onlySaved},marks){
     const words=term.trim().split(/\s+/).map(normalize);
-    return order.filter(s=>(!legacy||s.id[0]>="E")&&(!onlySaved||marks.has(s.id))&&
+    return order.filter(s=>(!legacy||/^[E-H]/.test(s.id))&&(!onlySaved||marks.has(s.id))&&
       Object.entries(filters).every(([key,value])=>info(s)[key].includes(value))&&
       words.every(word=>info(s).search.includes(word)));
   }

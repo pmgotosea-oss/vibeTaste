@@ -120,6 +120,7 @@ function showWork(host,s){
       return ()=>clearInterval(timer);
     }
   };
+  if(s.tags)return showCollection(box,s);
   const dispose=cases[s.id]?cases[s.id]():showSecondSeason(box,s);
   const img=q("img");
   if(img){
