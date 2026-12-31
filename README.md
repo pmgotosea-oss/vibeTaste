@@ -1,6 +1,14 @@
 # vibeTaste · 吴同学的审美库
 
-中文交互设计参考库，0.8.0。用浏览器打开 `index.html`，可以离线体验 48 件作品。无需账号或安装依赖。
+48 件可以亲手操作的中文网页设计参考。按用途找作品，试一次交互，再把构图规则、CSS 变量和 AI 提示词带回自己的项目。
+
+**[下载离线画廊](https://github.com/pmgotosea-oss/vibeTaste/releases/download/v0.8.0/vibeTaste-0.8.0.html)**　·　[48 套设计包](https://github.com/pmgotosea-oss/vibeTaste/releases/download/v0.8.0/vibeTaste-kits-48.zip)　·　[版本与校验值](https://github.com/pmgotosea-oss/vibeTaste/releases/tag/v0.8.0)　·　[反馈体验](https://github.com/pmgotosea-oss/vibeTaste/issues/new/choose)
+
+用桌面浏览器打开下载的 HTML，无需账号、安装依赖或联网。想从源码运行，可以解压整个项目后打开 `index.html`。
+
+**先试一场电影**　搜「选片」，打开「套印场刊」，把 19:30 的《夜行巴士》加入片单。再点「作品对照」，试试用旋钮和剪影选择同一场电影。
+
+代码与设计包采用 [MIT 许可](./LICENSE)。演示美术和含图截图的使用范围见[素材说明](./ASSETS.md)。
 
 ## 选一件适合你项目的作品
 
