@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="theatre/tokens.css">
 <link rel="stylesheet" href="theatre/style.css">
 <link rel="stylesheet" href="library/style.css">
+<link rel="stylesheet" href="assets/fonts/desktop.css">
 <script src="films.js" defer></script>
 <script src="resources.js" defer></script>
 <script src="deck/deck.js" defer></script>
@@ -23,17 +24,37 @@
 <script src="studio/collection.js" defer></script>
 <script src="studio/works.js" defer></script>
 <script src="studio/discovery.js" defer></script>
+<script src="studio/price.js" defer></script>
+<script src="studio/experiment.js" defer></script>
+<script src="studio/components.js" defer></script>
+<script src="studio/motion.js" defer></script>
+<script src="studio/type.js" defer></script>
+<script src="studio/visual.js" defer></script>
+<script src="studio/flow.js" defer></script>
+<script src="studio/improve.js" defer></script>
+<script src="studio/lens.js" defer></script>
+<script src="studio/controls.js" defer></script>
+<script src="studio/workbench.js" defer></script>
+<script src="studio/precision.js" defer></script>
+<script src="studio/feedback.js" defer></script>
+<script src="studio/payload.js" defer></script>
+<script src="studio/studies.js" defer></script>
 <script src="studio/catalog.js" defer></script>
 <script src="app.js" defer></script>
 <style>
   html.catalog body{background:#f8f8f5}
+  @media(min-width:751px){html.catalog body{background:#fdfdfc}}
   html.catalog body:after,html.catalog #library,html:not(.catalog) #catalogRoot{display:none}
 </style>
 <template id="studioCSS">
   <link rel="stylesheet" href="studio/catalog.css">
+  <link rel="stylesheet" href="studio/price.css">
   <link rel="stylesheet" href="studio/works.css">
   <link rel="stylesheet" href="studio/season-two.css">
   <link rel="stylesheet" href="studio/collection.css">
+  <link rel="stylesheet" href="studio/studies.css">
+  <link rel="stylesheet" href="studio/desktop.css">
+  <link rel="stylesheet" href="studio/craft.css">
 </template>
 </head>
 <body>
@@ -122,6 +143,7 @@
       <button id="analysis" aria-haspopup="dialog">设计拆解 <span>↗</span></button>
     </div>
     <div id="takeaway">
+        <a id="borrow" href="#detail/A01" style="display:block;padding:10px 0;font-weight:bold">借走这个细节 ↗</a>
       <div class="usecase" role="group" aria-label="选择提示词">
         <button aria-pressed="true">新建页面</button><button aria-pressed="false">改已有项目</button>
         <button id="inspect" aria-expanded="false" aria-controls="promptText">预览</button>

@@ -186,6 +186,8 @@ function initLibrary(){
     $("editionName").textContent=editions[view][0];
     $("promptText").value=prompt();
     $("lead").textContent=s.lead;
+    $("borrow").href="#detail/"+view;
+    $("borrow").textContent="借走这个细节 · "+tasteIndex.find(d=>d.id===view).title+" ↗";
     $("chips").innerHTML=s.palette.map(([name,color])=>`<button data-color="${color}" title="复制${name} ${color}" aria-label="复制${name} ${color}"><i style="background:${color}"></i></button>`).join("")+'<small role="status" id="chipState"></small>';
     $("bundle").href="data:application/zip;base64,"+packs[view].zip;
     $("bundle").download="vibeTaste-"+view+".zip";

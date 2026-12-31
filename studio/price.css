@@ -1,0 +1,99 @@
+.studyLink{display:flex;align-items:center;gap:1.4em;padding:12px 20px;background:#e7ecff;color:#1b349e;border-left:4px solid #2444c7;margin:0 0 24px}
+.studyLink span,.studyLink b{font-weight:bold;font-size:14px}
+.studyLink i{font-style:normal;font-size:14px}
+.studyLink b{margin-left:auto;white-space:nowrap}
+.studyLink:hover{background:#d9e1ff}
+aside .studyLink{flex-wrap:wrap;gap:6px;font-size:14px;padding:12px;margin:12px 0}
+aside .studyLink strong{width:100%;order:2}
+aside .studyLink i{display:none}
+.study{--ink2:#142b82;--ground:#2949c7;--sun:#ff9b42;--paper:#fff8e6}
+.study[data-kind=I02]{--ground:#f8bcce;--ink2:#4a2144;--sun:#ff692b}
+.study[data-kind=N01]{--ground:#085d4b;--ink2:#0a5044;--sun:#ffa84f}
+.study h1{font-size:clamp(32px,3.7vw,70px);margin:0 0 clamp(20px,2.3vw,38px)}
+.studyGrid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(340px,1fr);gap:clamp(28px,4vw,82px)}
+.studyGrid section{min-width:0}
+.scenes,.methods,.priceControls,.steps,.studyFoot,.slipHead,.ticketFace,.priceControls button,.number,.explain label{display:flex;align-items:center}
+.scenes{gap:2em}
+.scenes button{border-bottom:3px solid transparent;color:var(--sub);font-weight:bold}
+.scenes [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.priceBoard{container-type:inline-size;color:var(--ink2);background-color:var(--ground);background-image:repeating-linear-gradient(127deg,transparent 0 4px,#fff1 4px 5px);padding:7% 9% 5%}
+.slip{position:relative;background:var(--paper);padding:3.4cqw 5cqw;color:var(--ink2);box-shadow:1px 1.6cqw 2.6cqw #18143133}
+.slipHead,.studyFoot,.priceControls,.ticketFace{justify-content:space-between}
+.slipHead{border-bottom:2px solid;padding-bottom:1.5cqw}
+.slipHead b{font-size:max(16px,2.45cqw);letter-spacing:.05em}
+.slipHead span,.figures strong,.ticketInfo,.change{font-size:max(13px,1.95cqw);font-weight:bold}
+.slipHead span{font-family:Consolas,monospace;letter-spacing:.07em}
+.ticketFace svg{width:28%;display:block}
+.ticketFace{min-height:30cqw;padding:2.5cqw 0}
+.figures{text-align:right}
+.number{justify-content:flex-end;letter-spacing:-.055em;font:700 12.6cqw/1 Arial,sans-serif;font-variant-numeric:tabular-nums;margin:1cqw 0}
+.number small{font-size:50%;margin-right:.17em;align-self:flex-start;line-height:1.3}
+.number span{overflow:hidden;position:relative;display:block;padding-right:.055em}
+.number b{display:block;font:inherit}
+.number .prior{position:absolute;top:0;left:0}
+.change{color:var(--ink2);min-height:1.55em;display:inline-block;padding:0 .45em}
+.change:not(:empty):not(.hint){background:var(--sun)}
+.change.hint{font-weight:normal;padding:0}
+.study[data-kind=I02] .change{color:#210f1c}
+.ticketInfo{position:relative;border-top:2px dashed;padding:2cqw 0 0;text-align:center;line-height:1.4}
+.ticketInfo:before,.ticketInfo:after{content:"";position:absolute;border-radius:50%;width:3.4cqw;height:3.4cqw;top:calc(-1.7cqw - 1px);background:var(--ground)}
+.ticketInfo:before{left:-6.7cqw}.ticketInfo:after{right:-6.7cqw}
+.priceControls{margin-top:4cqw;color:white;gap:1.4cqw;flex-wrap:wrap;font-size:max(14px,2.25cqw)}
+.study[data-kind=I02] .priceControls{color:var(--ink2)}
+.priceControls button{justify-content:center;border:1px solid currentColor;font-weight:bold;min-width:44px;min-height:max(44px,6.6cqw)}
+.priceControls>button{padding:0 2.5cqw;border-radius:4em}
+.priceControls [aria-pressed=true]{background:var(--paper);color:var(--ink2);border-color:var(--paper);box-shadow:0 0 0 1px var(--ink2)}
+.study[data-kind=I02] .priceControls button{flex:1}
+.study[data-kind=I02] .priceControls [aria-pressed=true]:before{content:"✓";margin-right:.4em}
+.steps{gap:1.8cqw;margin-left:auto}
+.steps button{font:normal max(22px,3.6cqw)/1 Arial;border-radius:50%;width:max(44px,6.6cqw)}
+.steps b{text-align:center;min-width:3em}
+.study button:disabled{opacity:.52;cursor:default}
+.study .priceBoard button:focus-visible{outline-color:var(--sun)}
+.studyFoot{font-size:14px;margin-top:7px}
+.studyFoot a{display:flex;align-items:center}
+.explain h2{font-size:21px;line-height:44px}
+.methods{border:1px solid;border-radius:4px;overflow:hidden}
+.methods button{flex:1;font-weight:bold}
+.methods button+button{border-left:1px solid var(--ink)}
+.methods [aria-pressed=true]{background:var(--ink);color:white}
+.methods button:focus-visible{outline-offset:-4px}
+.tip{font-weight:bold;font-size:17px;margin:1.35em 0 .45em;color:var(--ink2)}
+.advice{line-height:1.75;color:#494a46;padding-bottom:1.25em;border-bottom:var(--line)}
+.explain label{gap:6px;min-height:48px;font-size:14px;cursor:pointer}
+.explain input{width:17px;height:17px;margin:0;accent-color:var(--ink)}
+.explain textarea{min-height:clamp(120px,11vw,200px);padding:12px;background:transparent}
+.announce{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:930px){
+ .studyGrid{display:block;max-width:720px;margin:auto}
+ .study h1{text-align:center}
+ .studyFoot{margin-top:0}
+ .explain{margin-top:12px}
+ .studyLink i{display:none}
+}
+@media(max-width:620px){
+ .studyLink{font-size:13px;padding:10px;gap:7px;margin-bottom:16px}
+ .studyLink span,.studyLink b{font-size:12px}
+ .studyLink span{font-size:0}.studyLink span:before{content:"细节 01";font-size:12px}
+ .study h1{font-size:6.85vw;text-align:left;margin-bottom:8px}
+ .scenes{justify-content:space-between;gap:0}
+ .scenes button{flex:1}
+ .priceBoard{padding:6% 5% 4%}
+ .study .path{margin:4px 0}
+ .explain{margin-top:0}
+ .explain h2{font-size:17px}
+ .tip{margin-top:14px;font-size:15px}
+ .change,.ticketInfo,.slipHead span{font-size:12px}
+ .priceBoard .priceControls>button{padding:0 2cqw;font-size:13px}
+ .steps{gap:1cqw}
+ .study .studyFoot{font-size:13px}
+ .slipHead b{font-size:15px}
+}
+@media(max-width:365px){
+ .studyLink{flex-wrap:wrap;padding:8px}
+ .studyLink strong{order:2;width:100%}
+ .study .priceControls{font-size:13px}
+ .priceBoard .priceControls>button{padding:0 1.4cqw}
+ .steps b{min-width:2.5em}
+ .ticketInfo{font-size:11px}
+}

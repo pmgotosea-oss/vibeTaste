@@ -1,0 +1,120 @@
+/* Catalog chrome only. Keep artwork and interactive samples in their own type. */
+@media (min-width:751px){
+  :host{
+    --vt-latin:"VT Inter",Arial,sans-serif;
+    --vt-body:"VT Inter","VT Sans","PingFang SC","Microsoft YaHei",sans-serif;
+    --ink:#1b1b1a;
+    --sub:#666764;
+    --line:1px solid #e6e6e3;
+    --accent:#bb4026;
+    color:var(--ink);
+  }
+  header,.headline,.groups,.caption,article>a>p,.vt-caption,.vt-actions,.vt-cross,.vt-quick,
+  footer,#legacy,.nav button,.path,.vt-right>h1,.sideTitle,aside>h1,aside>p,aside>.switch,
+  aside>.primary,aside>.bundle,.usecase,dialog{
+    font-family:var(--vt-body);
+    font-synthesis:none;
+    -webkit-font-smoothing:antialiased;
+  }
+  .vt-right>h1,aside>h1{
+    font-weight:550;
+    -webkit-text-stroke:0;
+    letter-spacing:-.035em;
+  }
+  .vt-nav a,.groups button,.nav button,#moreFilters,.finder select,.path,.vt-quick{
+    font-family:var(--vt-body);
+    font-weight:450;
+  }
+  .headline sup,.groups small,.caption span,.nav span{
+    font-family:var(--vt-latin);
+    font-weight:450;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.015em;
+  }
+
+  header{height:clamp(74px,5.9vw,102px);border-bottom:var(--line)}
+  .logo{
+    font-family:var(--vt-latin);
+    font-size:clamp(29px,2.38vw,44px);
+    font-weight:705;
+    letter-spacing:-.061em;
+    -webkit-text-stroke:0;
+    gap:.245em;
+  }
+  .logo img{width:.99em}
+  .vt-nav{gap:30px;margin-left:clamp(36px,3.65vw,65px)}
+  .vt-nav a{color:var(--sub);font-size:15px;border-bottom:0;position:relative}
+  .vt-nav a[aria-current=page]{color:var(--ink);font-weight:590}
+  .vt-nav a[aria-current=page]:after{
+    content:"";
+    background:var(--accent);
+    position:absolute;
+    left:-11px;
+    width:5px;
+    height:5px;
+    border-radius:100%;
+  }
+  .nav{gap:26px}
+  .nav button{font-size:14px;gap:7px}
+  .nav span,.groups small{color:#767773;font-size:12px}
+  .nav svg,article .mark svg{width:15px;height:18px;stroke-width:1.45}
+
+  .headline{gap:10px;padding:clamp(30px,2.65vw,52px) 0 6px;align-items:center}
+  .headline h1{
+    font-family:var(--vt-body);
+    font-size:clamp(36px,3.08vw,59px);
+    line-height:1.24;
+    font-weight:535;
+    letter-spacing:-.041em;
+    -webkit-text-stroke:0;
+  }
+  .headline sup{
+    font-size:clamp(15px,1.18vw,20px);
+    line-height:1.5;
+    margin-top:.18em;
+    color:var(--accent);
+    letter-spacing:0;
+    font-weight:490;
+  }
+  .finder{align-self:center;gap:clamp(22px,2.35vw,42px);font-size:14px}
+  .searchbox{gap:9px;border-color:#c9cac7;width:clamp(205px,21vw,364px)}
+  .searchbox svg{width:18px;height:18px;stroke-width:1.65}
+  #search::placeholder{color:#777874}
+  .selects{gap:clamp(16px,1.8vw,30px)}
+  .finder select{padding-right:19px;background-size:6px 6px,6px 6px;background-position:right 6px center,right 2px center}
+  .groups{margin:12px 0 24px;gap:clamp(18px,2.35vw,48px)}
+  .groups button{font-size:14px;padding:10px 0 15px;border-bottom-width:2px;letter-spacing:.01em;position:relative}
+  .groups small{margin-left:6px;font-size:11px}
+  .groups button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:570}
+  .groups [aria-pressed=true] small{color:var(--accent)}
+
+  .photo,.vt-cover{border-radius:7px}
+  .photo:after{border-radius:inherit;box-shadow:inset 0 0 0 1px #1819170b}
+  .caption{margin:13px 40px 3px 0;gap:10px;min-height:26px}
+  .caption h2{font-size:clamp(16px,1.16vw,20px);line-height:1.45;font-weight:570;letter-spacing:0}
+  .caption span{font-size:12px;color:#71726e;font-weight:440}
+  article>a>p{font-size:13px;line-height:1.65;letter-spacing:.01em;color:#6a6b67}
+  #works .swatches i{width:14px;height:14px;margin-left:-1px;box-shadow:inset 0 0 0 1px #14141212,0 0 0 1px white}
+  #works article{container-type:inline-size}
+  /* The 1.6:1 cover occupies 62.5% of the card width. Center the hit area on the caption. */
+  #works article .mark{
+    bottom:auto;
+    top:calc(62.5cqw + 4px);
+    right:0;
+    justify-content:flex-end;
+    padding-right:2px;
+    color:#494945;
+  }
+  #works article .mark:hover,#works article .mark[aria-pressed=true]{color:var(--accent)}
+  .vt-caption strong{font-size:clamp(16px,1.2vw,21px);font-weight:560;letter-spacing:0}
+  .vt-caption span{font-size:12px}
+}
+@media (min-width:931px) and (max-width:1110px){
+  .groups{gap:12px;justify-content:space-between}
+}
+@media (min-width:751px) and (max-width:930px){
+  .groups{gap:6px}
+  .finder{gap:14px}
+  .searchbox{width:188px}
+  .selects{gap:16px}
+}

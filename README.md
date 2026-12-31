@@ -1,10 +1,31 @@
 # vibeTaste · 吴同学的审美库
 
-48 件可以亲手操作的中文网页设计参考。按用途找作品，试一次交互，再把构图规则、CSS 变量和 AI 提示词带回自己的项目。
+用 AI 做网页，想换整页风格，从 **48 件作品**里挑。只想改一个地方，打开 **100 套细节实验**，用同一份内容比较 **207 种做法**。
 
-**[下载离线画廊](https://github.com/pmgotosea-oss/vibeTaste/releases/download/v0.8.0/vibeTaste-0.8.0.html)**　·　[48 套设计包](https://github.com/pmgotosea-oss/vibeTaste/releases/download/v0.8.0/vibeTaste-kits-48.zip)　·　[版本与校验值](https://github.com/pmgotosea-oss/vibeTaste/releases/tag/v0.8.0)　·　[反馈体验](https://github.com/pmgotosea-oss/vibeTaste/issues/new/choose)
+**[下载 1.0 离线审美库](https://github.com/pmgotosea-oss/vibeTaste/releases/download/v1.0.0/vibeTaste-1.0.0.html)**　·　[100 套独立实验和提示词](https://github.com/pmgotosea-oss/vibeTaste/releases/download/v1.0.0/vibeTaste-studies-100.zip)　·　[48 套设计包](https://github.com/pmgotosea-oss/vibeTaste/releases/download/v1.0.0/vibeTaste-kits-48.zip)　·　[版本与校验值](https://github.com/pmgotosea-oss/vibeTaste/releases/tag/v1.0.0)
 
-用桌面浏览器打开下载的 HTML，无需账号、安装依赖或联网。想从源码运行，可以解压整个项目后打开 `index.html`。
+![陶器放大镜、锦鲤分色、按键反馈、局部翻牌、中文标题与小票层级](assets/studies.webp)
+
+下载 HTML，用桌面浏览器打开。无需安装、登录或联网。也可以解压完整源码后打开 [index.html](./index.html)。下方实验链接供本地或静态站点使用，GitHub 文件预览只显示源代码。
+
+### 先试一次「只改这里」
+
+打开「找细节」，搜「小票」。把杯数调到 12，先看「改前」，再试「只改对齐」「再减颜色」「整理后」。看清 279 元用了多久？点「复制给 AI」，把这条规则用到你自己的结算页。要看交互代码，点「下载可运行示例」。
+
+想接着试上期的读书会？打开 [翻页读书会](./examples/reading.html)，试试换场、领票、取消和重领。
+
+| 找细节 | 可以先试什么 |
+|---|---|
+| 组件 · 17 | [按钮手感](./index.html#detail/B02) · [日期与时段](./index.html#detail/N03) · [选座和票面](./index.html#detail/P03) |
+| 动效 · 19 | [价格反馈](./index.html#detail/price) · [页面转场](./index.html#detail/page) · [翻牌更新](./index.html#detail/F03) |
+| 排版 · 14 | [中文长标题](./index.html#detail/B01) · [手账横格](./index.html#detail/B03) · [横竖混排](./index.html#detail/C03) |
+| 视觉 · 15 | [透明色片](./index.html#detail/M03) · [材质反光](./index.html#detail/H02) · [路线和底图](./index.html#detail/L02) |
+| 交互 · 19 | [移动地图](./index.html#detail/map) · [回答跟随](./index.html#detail/stream) · [读书会票夹](./index.html#detail/ticket) |
+| 改造 · 16 | [小票层级](./index.html#detail/E01) · [图表读数](./index.html#detail/D02) · [跨日提示](./index.html#detail/L03) |
+
+想录屏演示，可以先试 [陶器放大镜](./index.html#detail/loupe)、[音轨裁剪](./index.html#detail/trim)、[分色长卷](./index.html#detail/M02) 和 [变量字重](./index.html#detail/fontaxis)。详情页点「专注演示」。H 隐藏或显示控件，数字键切换做法，R 重置，Esc 退出。价格专题中 R 重放刚才的变化，加减键调数量。编辑文字时先点出输入框。图片、音轨、下载、保存、票务与网络反馈均为本地演示。
+
+点「试一试」可以在列表操作，价格题直接进入三场景专题。打开标题后换种做法，点「并排对照」看同一份输入在两种方案里的差异。价格题用同一次变化重放。改造题的「改前」用于定位问题。收藏会记住每题最后一次手动收藏的方案。导出的项目清单汇总作品规则和局部指令，不保存填写的昵称、文字或实时数值。
 
 **先试一场电影**　搜「选片」，打开「套印场刊」，把 19:30 的《夜行巴士》加入片单。再点「作品对照」，试试用旋钮和剪影选择同一场电影。
 
@@ -100,6 +121,8 @@ H01、H03 可以直接导出当前 SVG。H02 仅预览文字，离开作品后�
 
 ## 参与开发
 
+- 细节目录由 `studio/studies.js` 组织，`studio/experiment.js` 负责预览、操作、对照和提示词。六组例子分别在 `components.js`、`motion.js`、`type.js`、`visual.js`、`flow.js`、`improve.js`。新增五组各十个实验，见 `lens.js`、`controls.js`、`workbench.js`、`precision.js`、`feedback.js`。价格专题另见 `price.js`。共用样式在 `studio/studies.css` 和 `studio/craft.css`。修改 CSS、图片或读书会案例后，运行 `node tools/studies.cjs` 重新生成 `studio/payload.js`。
+
 - `studio/catalog.js` 和 `catalog.css` 管理画廊和浏览状态。`studio/discovery.js` 维护用途、风格、搜索别名、分类优先展示顺序和筛选链接。第二至四辑由 `studio/works.js` 和 `works.css` 实现。第二季的作品和样式在 `studio/season-two.js` 与 `studio/season-two.css`。各作品按容器宽度排版。用到定时器的作品在离开时清理。
 - `tools/season.cjs` 汇总所有作品清单，`tools/season-two.cjs` 是第二季作品编号、介绍、标签和颜色的来源。`tools/editions.cjs` 生成 B01 至 P03 的设计包。`tools/pack.cjs` 读取第一辑规范并汇总生成 `resources.js`。修改规范或提示词后重新打包，提交生成结果。
 - 第一辑的 `library/` 负责作品对照和拆解。`films.js` 存场次，`app.js` 维护选中项和片单。`deck/` 与 `theatre/` 分别负责放映台和剧场。新增场次需同步刻度、缩略图和剪影。
@@ -112,6 +135,8 @@ H01、H03 可以直接导出当前 SVG。H02 仅预览文字，离开作品后�
 ```sh
 node tools/pack.cjs --kits ../kits
 node tools/standalone.cjs ../vibeTaste.html
+node tools/standalone.cjs ../details.html studies
+node tools/studies.cjs ../examples
 ```
 
 静态托管直接使用仓库根目录。资源为相对路径，可放在站点子目录。单文件收录所有作品、设计包和许可，可以离线打开。
@@ -121,6 +146,10 @@ node tools/standalone.cjs ../vibeTaste.html
 ```sh
 node tools/test.cjs
 node tools/test.cjs ../vibeTaste.html ../kits
+node tools/test-studies.cjs ../vibeTaste.html ../examples
+node tools/test-desktop.cjs ../vibeTaste.html
+node tools/test-price.cjs ../vibeTaste.html
+node tools/test-reading.cjs examples/reading.html ../screens ../vibeTaste.html
 ```
 
 覆盖 320、390、768、1024、1366 和 1440px 下的筛选、收藏、48 件作品、设计包下载、SVG 导出、B01 至 P03 的色值和指令。复制测试模拟剪贴板。第二条命令还比较浏览器实际下载的 ZIP 和独立设计包。

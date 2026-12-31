@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翻页 · 周末读书会</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff9e9;--pink:#ffb4d7;--lemon:#f9f349;--ink:#1c181b;--blue:#213fbc;--rule:2px solid var(--ink);color:var(--ink);background:var(--paper);font:16px/1.5 Arial,"Microsoft YaHei",sans-serif}
+body{width:min(1180px,91%);margin:auto}
+[hidden]{display:none!important}
+button,input,a{color:inherit;background:none;border:none;font:inherit;padding:0;min-height:46px;touch-action:manipulation}
+button,a{font-weight:bold;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+header,footer,nav,.row,.ticketFoot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:3px solid;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-size:25px;letter-spacing:-.04em}
+.logo i{display:block;background:var(--ink);width:35px;height:34px;clip-path:polygon(0 4%,46% 26%,46% 100%,0 75%,0 4%,100% 4%,100% 75%,54% 100%,54% 26%,100% 4%)}
+nav a{display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:3px solid transparent}
+nav span{font:700 13px Consolas,monospace;color:var(--blue)}
+nav a[aria-current=page]{border-color:var(--ink)}
+main{display:grid;grid-template-columns:1.18fr 1fr;gap:5%;align-items:start;margin-block:40px}
+.poster{background:var(--pink);border:var(--rule);position:relative;overflow:hidden;container-type:inline-size}
+.poster svg{display:block;width:100%;height:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.2vw,46px);line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:21px;margin:16px 0}
+.tag{font:bold 14px/1.6 Consolas,monospace;letter-spacing:.06em;color:var(--blue);margin-bottom:10px}
+.desc{margin:13px 0 16px;color:#50474c}
+.slots{border-block:var(--rule)}
+.slots button{display:flex;gap:12px;align-items:center;width:100%;padding:14px 12px;text-align:left}
+.slots button+button{border-top:1px solid}
+.slots button b{font:700 23px Consolas,monospace}
+.slots button span{margin-left:auto;font-size:14px}
+.slots button[aria-pressed=true]{background:var(--lemon)}
+.slots button[aria-pressed=true] span:before{content:"●　"}
+#notice{min-height:42px;padding-top:8px;font-size:14px}
+#notice button{min-height:44px;color:var(--blue);text-decoration:underline}
+label{display:block;margin:2px 0 10px;font-size:14px;font-weight:bold}
+input{display:block;width:100%;border:var(--rule);background:white;padding:10px;margin:6px 0 0;font-size:16px}
+.primary{display:block;position:relative;width:calc(100% - 7px);padding:14px;background:var(--lemon);border:var(--rule);box-shadow:7px 7px var(--ink);font-size:18px;text-align:center;margin:18px 7px 18px 0}
+.primary:active:not(:disabled){transform:translate(5px,5px);box-shadow:2px 2px var(--ink)}
+button:disabled{cursor:default;background:#e3dfd5;box-shadow:none;color:#5a5354}
+.stub{margin:25px 0;background:var(--pink);border:var(--rule);position:relative}
+.stub h2{font-size:clamp(24px,2.6vw,38px);line-height:1.25;overflow-wrap:anywhere}
+.stub>div{padding:20px 24px}
+.stub .ticketFoot{background:var(--lemon);border-top:2px dashed;font-weight:bold}
+.ticketFoot i{width:100px;height:32px;background:repeating-linear-gradient(90deg,#161519 0 2px,transparent 2px 4px,#161519 4px 9px,transparent 9px 12px,#161519 12px 13px,transparent 13px 18px)}
+.link{font-size:15px;text-decoration:underline;text-underline-offset:5px}
+footer{font-size:13px;border-top:var(--rule);padding:20px 0 34px;flex-wrap:wrap}
+dialog{width:min(380px,90%);border:var(--rule);padding:22px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#19171988}
+@media(max-width:820px){main{display:block;max-width:570px;margin:20px auto}header{padding:10px 0}.logo{font-size:20px}.logo i{width:25px;height:25px}nav{gap:3px}nav a{font-size:14px;padding:0 5px}.poster{margin-bottom:20px}.poster svg{width:100%}body[data-view=wallet] .poster{display:none}.slots button{gap:8px;padding:12px 6px;font-size:14px}.slots button b{font-size:20px}.tag{font-size:12px;margin-bottom:6px}.slots button span{font-size:13px}footer{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.primary:active:not(:disabled){transform:none}}
+</style></head>
+<body>
+<header><a href="#event" class="logo"><i></i>翻页</a><nav><a href="#event">本期活动</a><a href="#wallet">我的票夹 <span id="count">0</span></a></nav></header>
+<main>
+<div class="poster">
+<svg viewBox="0 0 540 552" role="img" aria-label="翻页读书会，本期共读海边写作">
+<defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#1c181b"/></pattern></defs>
+<circle cx="457" cy="70" r="136" fill="#f9f349" stroke="#19161a" stroke-width="3"/>
+<g fill="#19161a" font-family="Arial,Microsoft YaHei,sans-serif" font-weight="900">
+<text x="27" y="46" font-size="20">TURN THE PAGE　 /　 VOL. 07</text>
+<text x="18" y="167" font-size="114" letter-spacing="-10">周末</text>
+<text x="18" y="281" font-size="114" letter-spacing="-10">读书会</text>
+<path d="M334 132l130-40-20 41 53 10-117 83 18-51Z" fill="#213fbc"/>
+<path fill="url(#dots)" d="M0 311h540v241H0z"/>
+<g stroke="#1c181b" stroke-width="4" stroke-linejoin="round">
+<path fill="#213fbc" d="M-6 366l173-49 135 55 139-68 107 55v223H-6Z"/>
+<path fill="#fff9e9" d="M72 354l103-36 98 60 128-76 62 146-180 70-185-37Z"/>
+<path fill="#f9f349" d="M90 332l120-10 63 56 63-92 100 13-10 126-143 93-153-61Z"/>
+<path fill="#fff9e9" d="M136 307l87 21 50 50 47-111 81-24-22 159-96 116-107-68Z"/>
+<path d="M273 378l10 140M201 376l45 29m-37-5 39 26m-33-4 31 21m66-85 58-51m-60 75 56-51m-56 75 53-51" fill="none"/>
+</g></g></svg></div>
+<section id="event">
+<p class="tag">07　/　海岸书房 · 城南店</p>
+<h1 tabindex="-1">海边的十二封信</h1>
+<p class="desc">带一封写给夏天的信，一起读写。<br>每场 90 分钟，免费参加。</p>
+<form>
+<div class="slots" role="group" aria-label="选择时间"></div>
+<div id="notice" aria-live="polite"></div>
+<label>票面昵称<input id="nickname" placeholder="填一个你喜欢的名字" maxlength="16" required></label>
+<button class="primary" id="issue">领取入场票 ↗</button>
+</form>
+</section>
+<section id="wallet" hidden>
+<p class="tag">TICKET WALLET　/　我的票夹</p>
+<h1 tabindex="-1">本期入场票</h1>
+<div class="stub" hidden>
+<div><strong>海边的十二封信</strong><h2 id="holder"></h2><p id="date"></p><p>海岸书房 · 城南店</p></div>
+<div class="ticketFoot">凭此入场　/　07 <i></i></div>
+</div>
+<p class="desc" id="empty">票夹里还没有票。选一场，给自己留个位置。</p>
+<a href="#event" class="primary" id="again">回去领票 ↗</a>
+<button class="link" id="cancel">取消领票</button>
+</section></main>
+<footer><strong>vibeTaste　/　跨页复用示例</strong><span>虚构活动 · 仅在本页模拟，刷新后清空</span></footer>
+<dialog aria-labelledby="confirmTitle"><h2 id="confirmTitle">确认取消这张票？</h2><p>取消后需要重新选择场次。</p><form method="dialog" class="row"><button class="link" value="no" autofocus>保留票</button><button value="yes">确认取消</button></form></dialog>
+<script>
+const q=s=>document.querySelector(s),dialog=q("dialog"),nameBox=q("#nickname");
+const dates=["09.18　周六 10:00","09.18　周六 15:00","09.19　周日 15:00"];
+let slot=0,ticket=null;
+q(".slots").innerHTML=dates.map((v,i)=>'<button type="button"><b>'+v.slice(0,5)+'</b> '+v.slice(6)+'<span></span></button>').join("");
+const buttons=Array.from(document.querySelectorAll(".slots button"));
+function update(){
+ buttons.forEach((b,i)=>{
+  b.setAttribute("aria-pressed",i===slot);
+  b.querySelector("span").textContent=i===1?"满场":ticket?.slot===i?"已领":slot===i?"已选":"可选";
+ });
+ q("#issue").disabled=slot===1||!nameBox.value.trim();
+ q("#issue").textContent=ticket?"确认修改 ↗":"领取入场票 ↗";
+ q("#notice").innerHTML=slot===1?'这个时段已满。<button type="button" id="next">改选周日 15:00 →</button>':"每人限领一张，可在票夹中换场。";
+ if(q("#next"))q("#next").onclick=()=>{slot=2;update();buttons[2].focus()};
+}
+buttons.forEach((b,i)=>b.onclick=()=>{slot=i;update()});
+nameBox.oninput=()=>q("#issue").disabled=slot===1||!nameBox.value.trim();
+function render(){
+ const wallet=location.hash==="#wallet";
+ document.body.dataset.view=wallet?"wallet":"event";
+ q("#event").hidden=wallet;q("#wallet").hidden=!wallet;
+ document.querySelectorAll("nav a").forEach(link=>link.setAttribute("aria-current",link.hash==="#"+document.body.dataset.view?"page":"false"));
+ q("#count").textContent=ticket?1:0;
+ q(".stub").hidden=q("#cancel").hidden=!ticket;q("#empty").hidden=!!ticket;
+ q("#again").textContent=ticket?"返回换场 ↗":"回去领票 ↗";
+ if(ticket){slot=ticket.slot;nameBox.value=ticket.name;q("#holder").textContent=ticket.name;q("#date").textContent=dates[slot]}
+ update();window.scrollTo(0,0);
+}
+q("#event form").onsubmit=e=>{e.preventDefault();if(slot!==1&&nameBox.value.trim()){ticket={slot,name:nameBox.value.trim()};location.hash="wallet"}};
+q("#cancel").onclick=()=>{dialog.returnValue="no";dialog.showModal()};
+dialog.onclose=()=>{if(dialog.returnValue==="yes"){ticket=null;nameBox.value="";slot=0;render();q("#again").focus()}};
+window.onhashchange=()=>{render();q("section:not([hidden]) h1").focus({preventScroll:true})};
+render();
+</script></body></html>
